@@ -1,6 +1,6 @@
 # Auditd Parser — standalone JavaFX UI
 
-Member 4's UI/UX module for the five-person Linux Auditd Log Analyzer project.
+UI/UX module for the five-person Linux Auditd Log Analyzer project.
 It runs independently, starts with synthetic audit data, and includes a small raw-log
 preview provider so the interface is usable before the team's backend is ready.
 
