@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<?import org.controlsfx.control.StatusBar?>
+<?import org.controlsfx.control.textfield.CustomTextField?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auditlens.controller.MainController"
+            styleClass="workspace" fx:id="root">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="184" minWidth="184" maxWidth="184" spacing="8">
+            <padding><Insets top="26" right="16" bottom="18" left="16"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="9" styleClass="brand-row">
+                <StackPane styleClass="brand-mark" prefWidth="30" prefHeight="30">
+                    <SVGPath content="M3 3 H19 V19 H3 Z M8 7 V15 M12 5 V15 M16 9 V15" styleClass="brand-icon"/>
+                </StackPane>
+                <Label text="AuditLens" styleClass="brand"/>
+            </HBox>
+            <Label text="LINUX AUDIT ANALYZER" styleClass="brand-caption"/>
+            <Region prefHeight="35"/>
+            <Label text="WORKSPACE" styleClass="eyebrow, sidebar-eyebrow"/>
+            <Button fx:id="eventsNav" text="Events" onAction="#showEvents" maxWidth="Infinity" styleClass="nav-button, active">
+                <graphic><SVGPath content="M2 2 H17 V17 H2 Z M5 6 H14 M5 10 H14 M5 14 H11" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="statisticsNav" text="Statistics" onAction="#showStatistics" maxWidth="Infinity" styleClass="nav-button">
+                <graphic><SVGPath content="M2 17 V10 H5 V17 M8 17 V3 H11 V17 M14 17 V7 H17 V17" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Button fx:id="diagnosticsNav" text="Diagnostics" onAction="#showDiagnostics" maxWidth="Infinity" styleClass="nav-button">
+                <graphic><SVGPath content="M9 1 L18 17 H0 Z M9 6 V11 M9 14 V14.5" styleClass="nav-icon"/></graphic>
+            </Button>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox styleClass="sidebar-note" spacing="6">
+                <Label text="LOCAL WORKSPACE" styleClass="eyebrow"/>
+                <Label text="Your log. Your context." styleClass="sidebar-note-title"/>
+                <Label text="Offline analysis. Original records remain inspectable." wrapText="true" styleClass="muted"/>
+            </VBox>
+            <Button fx:id="demoButton" text="Load demo dataset" onAction="#loadDemo" styleClass="demo-button" maxWidth="Infinity"/>
+            <Label fx:id="providerLabel" text="Preview provider" styleClass="tiny, muted" wrapText="true"/>
+            <Label text="v1.0  /  UI workspace" styleClass="tiny, dim"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="22" styleClass="main-content">
+            <padding><Insets top="27" right="26" bottom="16" left="26"/></padding>
+            <HBox alignment="TOP_LEFT" spacing="12">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="AUDITLENS  /  ANALYSIS" styleClass="eyebrow"/>
+                    <Label fx:id="pageTitle" text="Event workspace" styleClass="page-title"/>
+                    <Label fx:id="pageSubtitle" text="A clearer view of what happened on your Linux host." styleClass="muted"/>
+                </VBox>
+                <Button fx:id="clearButton" text="Clear workspace" onAction="#clearWorkspace" styleClass="secondary-button"/>
+                <Button fx:id="openButton" text="Open log" onAction="#openLog" styleClass="primary-button" defaultButton="false">
+                    <graphic><SVGPath content="M1 5 H7 L9 7 H19 V17 H1 Z M1 5 V3 H8 L10 5 H17 V7" styleClass="button-icon"/></graphic>
+                </Button>
+            </HBox>
+            <HBox fx:id="sourceBar" alignment="CENTER_LEFT" spacing="10" styleClass="source-bar">
+                <Label fx:id="sourceBadge" text="EMPTY" styleClass="source-badge"/>
+                <Label fx:id="sourceName" text="No log loaded" styleClass="source-name"/>
+                <Label fx:id="sourceHint" text="Open a log or explore the demo dataset" styleClass="muted" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Label text="TIMEZONE  UTC" styleClass="tiny"/>
+            </HBox>
+            <HBox spacing="12" styleClass="metrics">
+                <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="TOTAL EVENTS" styleClass="eyebrow"/>
+                    <Label fx:id="eventsMetric" text="0" styleClass="metric-value"/>
+                    <Label fx:id="recordsMetric" text="0 valid records" styleClass="muted"/>
+                </VBox>
+                <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="EXECUTIONS" styleClass="eyebrow"/>
+                    <Label fx:id="executionMetric" text="0" styleClass="metric-value"/>
+                    <Label text="Process activity" styleClass="muted"/>
+                </VBox>
+                <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="AUTHENTICATION" styleClass="eyebrow"/>
+                    <Label fx:id="authenticationMetric" text="0" styleClass="metric-value"/>
+                    <Label text="Identity-related events" styleClass="muted"/>
+                </VBox>
+                <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="PARSING ISSUES" styleClass="eyebrow"/>
+                    <Label fx:id="diagnosticsMetric" text="0" styleClass="metric-value"/>
+                    <Label text="Available in Diagnostics" styleClass="muted"/>
+                </VBox>
+            </HBox>
+            <StackPane VBox.vgrow="ALWAYS" minHeight="250">
+                <VBox fx:id="eventsPage" spacing="12">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <CustomTextField fx:id="searchField" promptText="Search users, commands, paths or raw records…" HBox.hgrow="ALWAYS" minWidth="160" maxWidth="Infinity">
+                            <left><SVGPath content="M13 7 A6 6 0 1 1 1 7 A6 6 0 1 1 13 7 M11 11 L17 17" styleClass="search-icon"/></left>
+                            <right><Button text="×" onAction="#clearSearch" focusTraversable="false" styleClass="search-clear"/></right>
+                        </CustomTextField>
+                        <ComboBox fx:id="categoryFilter" prefWidth="168" accessibleText="Filter by event category"/>
+                        <ComboBox fx:id="outcomeFilter" prefWidth="142" accessibleText="Filter by outcome"/>
+                        <Button text="Reset" onAction="#resetFilters" styleClass="text-button"/>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="EVENT STREAM" styleClass="eyebrow"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="shownLabel" text="0 of 0 events" styleClass="muted"/>
+                        <Label text="   ·   Select to inspect" styleClass="dim"/>
+                    </HBox>
+                    <SplitPane fx:id="eventSplit" dividerPositions="0.70" VBox.vgrow="ALWAYS" styleClass="event-split">
+                        <TableView fx:id="eventTable" minWidth="500"/>
+                        <VBox fx:id="inspector" minWidth="265" prefWidth="315" spacing="0" styleClass="inspector">
+                            <HBox alignment="CENTER_LEFT" styleClass="inspector-heading">
+                                <Label text="EVENT INSPECTOR" styleClass="eyebrow"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="inspectorId" text="—" styleClass="mono, tiny"/>
+                            </HBox>
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="inspector-scroll">
+                                <VBox spacing="14" styleClass="inspector-body">
+                                    <Label fx:id="inspectorTitle" text="Select an event" styleClass="inspector-title" wrapText="true"/>
+                                    <Label fx:id="inspectorSummary" text="Choose a row to explore the event and its original records." styleClass="muted" wrapText="true"/>
+                                    <HBox spacing="7">
+                                        <Label fx:id="inspectorCategory" text="No selection" styleClass="category-pill"/>
+                                        <Label fx:id="inspectorOutcome" text="—" styleClass="outcome"/>
+                                    </HBox>
+                                    <Separator/>
+                                    <VBox fx:id="inspectorFields" spacing="12"/>
+                                    <Label text="ORIGINAL RECORDS" styleClass="eyebrow"/>
+                                    <TextArea fx:id="inspectorRaw" editable="false" wrapText="true" prefRowCount="7" minHeight="150" styleClass="raw-area" promptText="Raw records appear here."/>
+                                </VBox>
+                            </ScrollPane>
+                            <Button fx:id="detailsButton" text="Open full details  ↗" onAction="#openDetails" maxWidth="Infinity" styleClass="inspector-action" disable="true"/>
+                        </VBox>
+                    </SplitPane>
+                </VBox>
+                <ScrollPane fx:id="statisticsPage" visible="false" managed="false" fitToWidth="true" styleClass="page-scroll">
+                    <VBox spacing="20" styleClass="statistics-content">
+                        <Label text="Complete loaded dataset · independent of event filters" styleClass="muted"/>
+                        <HBox spacing="18">
+                            <VBox spacing="18" styleClass="statistics-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="100">
+                                <Label text="EVENT CATEGORIES" styleClass="eyebrow"/>
+                                <VBox fx:id="categoryBreakdown" spacing="20"/>
+                            </VBox>
+                            <VBox spacing="18" styleClass="statistics-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="100">
+                                <Label text="EVENT OUTCOMES" styleClass="eyebrow"/>
+                                <VBox fx:id="outcomeBreakdown" spacing="20"/>
+                                <Label text="Unknown means the available records do not establish a result. Event categories and outcomes are not threat verdicts." wrapText="true" styleClass="muted"/>
+                            </VBox>
+                        </HBox>
+                        <VBox spacing="12" styleClass="statistics-card">
+                            <Label text="IMPORT ACCOUNTING" styleClass="eyebrow"/>
+                            <Label fx:id="accountingLabel" text="No import yet." styleClass="statistics-equation" wrapText="true"/>
+                            <Label fx:id="timeRangeLabel" text="Time range: —" styleClass="muted" wrapText="true"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+                <VBox fx:id="diagnosticsPage" visible="false" managed="false" spacing="14">
+                    <Label text="Malformed lines are retained here. Valid, unfamiliar record types remain in Events." wrapText="true" styleClass="muted"/>
+                    <TableView fx:id="issuesTable" VBox.vgrow="ALWAYS" minHeight="120"/>
+                    <Label text="ORIGINAL LINE" styleClass="eyebrow"/>
+                    <TextArea fx:id="issueRaw" editable="false" wrapText="true" prefRowCount="4" styleClass="raw-area" promptText="Select a diagnostic to inspect the original line."/>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </center>
+    <bottom>
+        <StatusBar fx:id="statusBar" text="Ready · Open a log or load the demonstration dataset" styleClass="workspace-status"/>
+    </bottom>
+</BorderPane>

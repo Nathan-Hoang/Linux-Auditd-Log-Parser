@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.auditlens</groupId>
+    <artifactId>auditlens-ui</artifactId>
+    <version>1.0.0</version>
+    <name>AuditLens UI</name>
+    <description>Standalone JavaFX workspace for the Auditd Log Analyzer group project.</description>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- JavaFX 24 requires JDK 22+. Stay compatible with the user's JDK 21. -->
+        <javafx.version>21.0.6</javafx.version>
+        <controlsfx.version>11.2.2</controlsfx.version>
+        <junit.version>5.11.4</junit.version>
+        <auditlens.args></auditlens.args>
+    </properties>
+    <dependencies>
+        <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>${javafx.version}</version></dependency>
+        <dependency><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId><version>${javafx.version}</version></dependency>
+        <dependency><groupId>org.controlsfx</groupId><artifactId>controlsfx</artifactId><version>${controlsfx.version}</version></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration><useModulePath>false</useModulePath></configuration></plugin>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version><configuration><archive><manifest><mainClass>com.auditlens.app.Launcher</mainClass></manifest></archive></configuration></plugin>
+            <plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version><configuration><mainClass>com.auditlens.app.Launcher</mainClass><commandlineArgs>${auditlens.args}</commandlineArgs></configuration></plugin>
+        </plugins>
+    </build>
+    <profiles>
+        <profile>
+            <id>ui-tests</id>
+            <dependencies>
+                <dependency><groupId>org.testfx</groupId><artifactId>openjfx-monocle</artifactId><version>21.0.2</version><scope>test</scope></dependency>
+            </dependencies>
+            <build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration><systemPropertyVariables>
+                <auditlens.uiTests>true</auditlens.uiTests>
+                <glass.platform>Monocle</glass.platform><monocle.platform>Headless</monocle.platform>
+                <headless.geometry>1920x1080-32</headless.geometry>
+                <prism.order>sw</prism.order><java.awt.headless>true</java.awt.headless>
+            </systemPropertyVariables></configuration></plugin></plugins></build>
+        </profile>
+    </profiles>
+</project>

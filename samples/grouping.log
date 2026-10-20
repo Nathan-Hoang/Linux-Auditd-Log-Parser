@@ -1,0 +1,5 @@
+node=host-a type=SYSCALL msg=audit(1792483200.123:7): success=yes uid=1000 exe="/usr/bin/id"
+node=host-b type=PATH msg=audit(1792483200.123:7): name="/tmp/b"
+node=host-a type=EXECVE msg=audit(1792483200.123:7): argc=1 a0="id"
+node=host-a type=PATH msg=audit(1792483201.123:7): name="/tmp/c"
+node=host-a type=PATH msg=audit(1792483200.123:7): name="/usr/bin/id"

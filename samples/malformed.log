@@ -1,0 +1,2 @@
+not an audit record
+type=EXECVE msg=audit(bad:1): argc=1

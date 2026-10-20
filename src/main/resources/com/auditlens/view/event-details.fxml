@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auditlens.controller.EventDetailController" styleClass="detail-root">
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="24" right="24" bottom="20" left="24"/></padding>
+            <Label text="EVENT DETAILS" styleClass="eyebrow"/>
+            <Label fx:id="titleLabel" styleClass="page-title" wrapText="true"/>
+            <Label fx:id="keyLabel" styleClass="mono, muted" wrapText="true"/>
+            <Label fx:id="summaryLabel" wrapText="true" styleClass="muted"/>
+        </VBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Overview">
+                    <ScrollPane fitToWidth="true" styleClass="page-scroll">
+                        <VBox fx:id="fieldsBox" spacing="16" styleClass="detail-fields"/>
+                    </ScrollPane>
+                </Tab>
+                <Tab text="Original records">
+                    <VBox spacing="12" styleClass="detail-fields">
+                        <Label fx:id="recordsLabel" styleClass="muted"/>
+                        <TextArea fx:id="rawArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="raw-area"/>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="detail-footer">
+            <Label fx:id="copiedLabel" text="" styleClass="muted"/>
+            <Button text="Copy raw records" onAction="#copyRaw" styleClass="secondary-button"/>
+            <Button text="Close" onAction="#close" styleClass="primary-button" cancelButton="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

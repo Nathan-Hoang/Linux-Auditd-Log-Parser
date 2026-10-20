@@ -1,0 +1,85 @@
+node=log-src-linux type=SYSCALL msg=audit(1792483200.125:420): arch=c000003e syscall=59 success=yes exit=0 pid=2100 ppid=1990 uid=1000 auid=1000 comm="bash" exe="/usr/bin/bash"
+node=log-src-linux type=EXECVE msg=audit(1792483200.125:420): argc=3 a0="bash" a1="-c" a2="id"
+node=log-src-linux type=CWD msg=audit(1792483200.125:420): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483200.125:420): item=0 name="/usr/bin/bash" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483217.125:421): arch=c000003e syscall=59 success=yes exit=0 pid=2101 ppid=1990 uid=1000 auid=1000 comm="id" exe="/usr/bin/id"
+node=log-src-linux type=EXECVE msg=audit(1792483217.125:421): argc=1 a0="id"
+node=log-src-linux type=CWD msg=audit(1792483217.125:421): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483217.125:421): item=0 name="/usr/bin/id" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483234.125:422): arch=c000003e syscall=59 success=yes exit=0 pid=2102 ppid=1990 uid=1000 auid=1000 comm="cat" exe="/usr/bin/cat"
+node=log-src-linux type=EXECVE msg=audit(1792483234.125:422): argc=2 a0="cat" a1="/etc/ssh/sshd_config"
+node=log-src-linux type=CWD msg=audit(1792483234.125:422): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483234.125:422): item=0 name="/usr/bin/cat" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483251.125:423): arch=c000003e syscall=59 success=yes exit=0 pid=2103 ppid=1990 uid=1000 auid=1000 comm="python3" exe="/usr/bin/python3"
+type=SYSCALL msg=audit(not-a-time:999): success=yes
+node=log-src-linux type=EXECVE msg=audit(1792483251.125:423): argc=2 a0="python3" a1="healthcheck.py"
+node=log-src-linux type=CWD msg=audit(1792483251.125:423): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483251.125:423): item=0 name="/usr/bin/python3" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483268.125:424): arch=c000003e syscall=59 success=yes exit=0 pid=2104 ppid=1990 uid=1000 auid=1000 comm="ls" exe="/usr/bin/ls"
+node=log-src-linux type=EXECVE msg=audit(1792483268.125:424): argc=3 a0="ls" a1="-la" a2="/var/log"
+node=log-src-linux type=CWD msg=audit(1792483268.125:424): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483268.125:424): item=0 name="/usr/bin/ls" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483285.125:425): arch=c000003e syscall=59 success=yes exit=0 pid=2105 ppid=1990 uid=1000 auid=1000 comm="systemctl" exe="/usr/bin/systemctl"
+node=log-src-linux type=EXECVE msg=audit(1792483285.125:425): argc=3 a0="systemctl" a1="status" a2="vector"
+node=log-src-linux type=CWD msg=audit(1792483285.125:425): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483285.125:425): item=0 name="/usr/bin/systemctl" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483302.125:426): arch=c000003e syscall=59 success=yes exit=0 pid=2106 ppid=1990 uid=1000 auid=1000 comm="grep" exe="/usr/bin/grep"
+node=log-src-linux type=EXECVE msg=audit(1792483302.125:426): argc=3 a0="grep" a1="error" a2="/var/log/syslog"
+node=log-src-linux type=CWD msg=audit(1792483302.125:426): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483302.125:426): item=0 name="/usr/bin/grep" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483319.125:427): arch=c000003e syscall=59 success=yes exit=0 pid=2107 ppid=1990 uid=1000 auid=1000 comm="curl" exe="/usr/bin/curl"
+node=log-src-linux type=EXECVE msg=audit(1792483319.125:427): argc=2 a0="curl" a1="https://example.com/health"
+node=log-src-linux type=CWD msg=audit(1792483319.125:427): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483319.125:427): item=0 name="/usr/bin/curl" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483336.125:428): arch=c000003e syscall=59 success=yes exit=0 pid=2108 ppid=1990 uid=1000 auid=1000 comm="find" exe="/usr/bin/find"
+node=log-src-linux type=EXECVE msg=audit(1792483336.125:428): argc=4 a0="find" a1="/tmp" a2="-type" a3="f"
+node=log-src-linux type=CWD msg=audit(1792483336.125:428): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483336.125:428): item=0 name="/usr/bin/find" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483353.125:429): arch=c000003e syscall=59 success=no exit=-13 pid=2109 ppid=1990 uid=1000 auid=1000 comm="cat" exe="/usr/bin/cat"
+node=log-src-linux type=EXECVE msg=audit(1792483353.125:429): argc=2 a0="cat" a1="/etc/shadow"
+node=log-src-linux type=CWD msg=audit(1792483353.125:429): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483353.125:429): item=0 name="/usr/bin/cat" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483370.125:430): arch=c000003e syscall=59 success=yes exit=0 pid=2110 ppid=1990 uid=1000 auid=1000 comm="hostname" exe="/usr/bin/hostname"
+node=log-src-linux type=EXECVE msg=audit(1792483370.125:430): argc=1 a0="hostname"
+node=log-src-linux type=CWD msg=audit(1792483370.125:430): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483370.125:430): item=0 name="/usr/bin/hostname" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483387.125:431): arch=c000003e syscall=59 success=yes exit=0 pid=2111 ppid=1990 uid=1000 auid=1000 comm="date" exe="/usr/bin/date"
+node=log-src-linux type=EXECVE msg=audit(1792483387.125:431): argc=2 a0="date" a1="-u"
+node=log-src-linux type=CWD msg=audit(1792483387.125:431): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483387.125:431): item=0 name="/usr/bin/date" nametype=NORMAL
+truncated record without an audit identifier
+node=log-src-linux type=USER_AUTH msg=audit(1792483404.125:432): pid=2500 uid=0 auid=4294967295 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" addr=192.168.10.20 terminal=ssh res=success'
+node=log-src-linux type=USER_AUTH msg=audit(1792483421.125:433): pid=2501 uid=0 auid=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/sbin/sshd" addr=192.168.10.21 terminal=ssh res=failed'
+node=log-src-linux type=USER_AUTH msg=audit(1792483438.125:434): pid=2502 uid=0 auid=4294967295 msg='op=PAM:authentication acct="backup" exe="/usr/sbin/sshd" addr=192.168.10.22 terminal=ssh res=failed'
+node=log-src-linux type=USER_AUTH msg=audit(1792483455.125:435): pid=2503 uid=0 auid=4294967295 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" addr=192.168.10.23 terminal=ssh res=success'
+node=log-src-linux type=USER_AUTH msg=audit(1792483472.125:436): pid=2504 uid=0 auid=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/sbin/sshd" addr=192.168.10.24 terminal=ssh res=failed'
+node=log-src-linux type=USER_AUTH msg=audit(1792483489.125:437): pid=2505 uid=0 auid=4294967295 msg='op=PAM:authentication acct="service" exe="/usr/sbin/sshd" addr=192.168.10.25 terminal=ssh res=success'
+node=log-src-linux type=USER_LOGIN msg=audit(1792483506.125:438): pid=2506 uid=0 auid=4294967295 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" addr=192.168.10.26 terminal=ssh res=success'
+node=log-src-linux type=USER_LOGIN msg=audit(1792483523.125:439): pid=2507 uid=0 auid=4294967295 msg='op=PAM:authentication acct="root" exe="/usr/sbin/sshd" addr=192.168.10.27 terminal=ssh'
+node=log-src-linux type=SYSCALL msg=audit(1792483540.125:440): arch=c000003e syscall=257 success=yes exit=3 pid=2600 ppid=1990 uid=1000 auid=1000 exe="/usr/bin/cat"
+node=log-src-linux type=CWD msg=audit(1792483540.125:440): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483540.125:440): item=0 name="/etc/passwd" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483557.125:441): arch=c000003e syscall=257 success=yes exit=3 pid=2601 ppid=1990 uid=1000 auid=1000 exe="/usr/bin/cat"
+node=log-src-linux type=CWD msg=audit(1792483557.125:441): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483557.125:441): item=0 name="/var/log/auth.log" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483574.125:442): arch=c000003e syscall=257 success=yes exit=3 pid=2602 ppid=1990 uid=1000 auid=1000 exe="/usr/bin/cat"
+node=log-src-linux type=CWD msg=audit(1792483574.125:442): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483574.125:442): item=0 name="/home/alice/notes.txt" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483591.125:443): arch=c000003e syscall=257 success=no exit=-13 pid=2603 ppid=1990 uid=1000 auid=1000 exe="/usr/bin/cat"
+node=log-src-linux type=CWD msg=audit(1792483591.125:443): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483591.125:443): item=0 name="/etc/shadow" nametype=NORMAL
+node=log-src-linux type=SYSCALL msg=audit(1792483608.125:444): arch=c000003e syscall=257 success=yes exit=3 pid=2604 ppid=1990 uid=1000 auid=1000 exe="/usr/bin/cat"
+node=log-src-linux type=CWD msg=audit(1792483608.125:444): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483608.125:444): item=0 name="/tmp/session.tmp" nametype=NORMAL
+node=log-src-linux type=PATH msg=audit(1792483608.125:444): item=1 name="/tmp/session.previous" nametype=DELETE
+node=log-src-linux type=SYSCALL msg=audit(1792483625.125:445): arch=c000003e syscall=257 success=yes exit=3 pid=2605 ppid=1990 uid=1000 auid=1000 exe="/usr/bin/cat"
+node=log-src-linux type=CWD msg=audit(1792483625.125:445): cwd="/home/alice"
+node=log-src-linux type=PATH msg=audit(1792483625.125:445): item=0 name="/etc/audit/rules.d/audit.rules" nametype=NORMAL
+node=log-src-linux type=SERVICE_START msg=audit(1792483642.125:446): pid=1 uid=0 unit=vector comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=log-src-linux type=SERVICE_STOP msg=audit(1792483659.125:447): pid=1 uid=0 unit=vector comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=log-src-linux type=SERVICE_START msg=audit(1792483676.125:448): pid=1 uid=0 unit=cron comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=log-src-linux type=CONFIG_CHANGE msg=audit(1792483693.125:449): auid=1000 ses=3 op=add_rule key="identity" list=4 res=1
+node=log-src-linux type=PROCTITLE msg=audit(1792483710.125:450): proctitle=2F7573722F62696E2F6964
+node=log-src-linux type=FUTURE_RECORD msg=audit(1792483727.125:451): message="Unfamiliar valid type retained"
+type=EXECVE msg=audit(999999999999999999999.125:900): argc=1 a0="id"
+
