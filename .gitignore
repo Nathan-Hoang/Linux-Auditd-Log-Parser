@@ -4,5 +4,6 @@
 *.iml
 *.log
 !samples/*.log
+!src/main/resources/com/auditlens/demo/*.log
 .DS_Store
 Thumbs.db
