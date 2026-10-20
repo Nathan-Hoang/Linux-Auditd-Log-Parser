@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Auditd Parser",
+            "request": "launch",
+            "mainClass": "com.auditlens.app.Launcher",
+            "projectName": "auditlens-ui",
+            "classPaths": ["$Runtime"],
+            "modulePaths": [],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Run Auditd Parser (empty workspace)",
+            "request": "launch",
+            "mainClass": "com.auditlens.app.Launcher",
+            "projectName": "auditlens-ui",
+            "classPaths": ["$Runtime"],
+            "modulePaths": [],
+            "args": ["--empty"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -4,16 +4,18 @@
 
 | Color | Role |
 | --- | --- |
-| `#2F2235` | Main application canvas and raw-record background |
-| `#3F3244` | Cards, inspector and elevated control surfaces |
-| `#60495A` | Selected surfaces, emphasis and stronger separators |
-| `#A9ACA9` | Supporting labels and secondary copy |
-| `#BFC3BA` | Primary text, positive outcome and primary action |
+| `#001427` Prussian Blue | Main canvas and raw-record background |
+| `#708D81` Deep Teal | Source badge and success bars |
+| `#F4D58D` Jasmine | Primary action, total count, keyboard focus and Unknown outcomes |
+| `#EB8A90` Light Coral | Failures and parsing issue counts |
+| `#7067CF` Slate Blue | Active navigation, selection accents and category bars |
 
-Near-white `#F1F2ED` lifts headings and a restrained rose `#E6BBCB` distinguishes
-failure. Both supplement the requested five-color foundation. Success, Failure
-and Unknown always use text and distinct symbols so interpretation never depends
-on color alone. Unknown is not presented as a failure.
+Near-white `#F2F6FA` supplies primary text and blue-gray `#A9BBC9` supports secondary
+copy. Derived navy surfaces `#0D2940` and `#17374F`, plus visible `#365469` borders,
+separate cards, controls and table headers from the canvas. Lighter teal `#A1C3B2`
+and violet `#B5AEFF` keep small text and counts readable on dark panels; the exact
+palette colors remain on larger fills and accents. Success, Failure and Unknown
+always retain their text and distinct symbols. Unknown is not a failure.
 
 ## Layout
 

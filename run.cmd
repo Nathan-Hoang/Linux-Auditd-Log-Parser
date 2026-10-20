@@ -10,7 +10,7 @@ call mvn -ntp javafx:run
 set "RUN_RESULT=%ERRORLEVEL%"
 if not "%RUN_RESULT%"=="0" (
     echo.
-    echo AuditLens did not start. Check the Maven error above and the README troubleshooting section.
+    echo Auditd Parser did not start. Check the Maven error above and the README troubleshooting section.
     pause
 )
 exit /b %RUN_RESULT%

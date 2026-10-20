@@ -48,6 +48,7 @@ class UiSmokeTest {
             });
             awaitImport();
             fx(() -> {
+                assertEquals("Auditd Parser", ((Label) scene.lookup(".brand")).getText());
                 assertEquals(32, table().getItems().size());
                 assertEquals("32", label("eventsMetric").getText());
                 assertEquals("81 valid records", label("recordsMetric").getText());
@@ -108,21 +109,22 @@ class UiSmokeTest {
                 assertFalse(button("clearButton").isDisabled());
                 return null;
             });
-            // Representative-size import checks the UI boundary, not just the parser in isolation.
-            var large = Files.createTempFile("auditlens-ui-10000-", ".log");
-            try {
-                var lines = new StringBuilder();
-                for (int i = 0; i < 10_000; i++) lines.append("type=USER_AUTH msg=audit(1792483200.125:")
-                    .append(i).append("): acct=alice res=success\n");
-                Files.writeString(large, lines);
+            // Exercise the shipped >2 MiB fixture through the asynchronous UI boundary.
+            {
+                var large = Path.of("samples/demo-audit-large.log");
                 long begin = System.nanoTime();
                 fx(() -> { controller.loadPath(large); assertTrue(controller.isBusy()); return null; });
                 // Successfully processing this callback while loading demonstrates off-thread work.
                 assertEquals("responsive", fx(() -> "responsive"));
                 awaitImport();
-                fx(() -> { assertEquals(10_000, table().getItems().size()); return null; });
-                System.out.printf("Representative UI import: 10,000 records/events in %.3f s%n", (System.nanoTime() - begin) / 1e9);
-            } finally { Files.deleteIfExists(large); }
+                fx(() -> {
+                    assertEquals(8_192, table().getItems().size());
+                    assertEquals("768", label("diagnosticsMetric").getText());
+                    assertEquals("20,736 valid records", label("recordsMetric").getText());
+                    return null;
+                });
+                System.out.printf("Large fixture UI import: 20,736 records / 8,192 events in %.3f s%n", (System.nanoTime() - begin) / 1e9);
+            }
             assertTrue(uncaught.isEmpty(), () -> "Uncaught JavaFX error: " + uncaught);
         } finally {
             fx(() -> { if (controller != null) controller.close(); for (var window : java.util.List.copyOf(Window.getWindows())) window.hide(); return null; });

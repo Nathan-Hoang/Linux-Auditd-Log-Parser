@@ -17,7 +17,7 @@ public final class AuditLensApp extends Application {
         controller.configure(new PreviewAnalysisGateway());
         var scene = new Scene(root, 1440, 900);
         scene.getStylesheets().add(AuditLensApp.class.getResource("/com/auditlens/theme/auditlens.css").toExternalForm());
-        stage.setTitle("AuditLens — Linux Auditd Analyzer");
+        stage.setTitle("Auditd Parser");
         stage.setMinWidth(1100); stage.setMinHeight(720);
         stage.setScene(scene);
         controller.installShortcuts(scene);

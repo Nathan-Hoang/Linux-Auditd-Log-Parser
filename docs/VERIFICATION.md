@@ -1,5 +1,35 @@
 # Verification record — 20 October 2026
 
+## Windows follow-up: Auditd Parser name, large fixture and VS Code
+
+Palette follow-up: applied the navy/teal/jasmine/coral/violet palette, inspected
+Events, Statistics, Diagnostics, details and compact renders, and refreshed the
+six reference screenshots in `docs/screenshots/`. `mvn -o test -Pui-tests` still
+passes all eight tests. The sidebar retains only the Local Workspace heading.
+
+Verified in `D:\Computer_Science_Stuff\Linux_auditd_GUI` with Liberica JDK 21.0.9
+and Maven 3.9.9. Dependency versions and the existing presentation gateway remain
+unchanged.
+
+- `mvn -o test -Pui-tests`: eight tests passed, none failed or skipped.
+- The new `samples/demo-audit-large.log` is 2,681,057 bytes (over 2 MiB).
+  Its 21,760 physical lines produce 20,736 valid records, 8,192 events,
+  768 intentional diagnostics and 256 blank lines. Automated checks verify
+  category/outcome totals and unique event keys.
+- The UI workflow test imports that actual fixture in the background and checks
+  table/counter results plus a UI callback during loading. It took approximately
+  0.25 seconds here; this is not a performance guarantee for the final backend.
+- Inspected fresh event and compact screenshots under `target/screenshots/`.
+  The sidebar name wraps to show the complete name at the existing sidebar width.
+- Both direct classpath launcher modes (default demo and `--empty`) started
+  successfully under the headless toolkit, with the window title `Auditd Parser`.
+- `.vscode/launch.json` uses the existing `com.auditlens.app.Launcher` and Maven
+  runtime classpath. Configuration JSON was checked. Clicking Run inside VS Code
+  itself was not tested; it requires the Java extensions and completed project
+  import described in the README.
+
+## Original standalone verification
+
 Built in the development environment with Liberica OpenJDK 21.0.6 and Maven 3.9.9
 on Linux, using the project's pinned JavaFX 21.0.6 and ControlsFX 11.2.2 dependencies.
 No access to the user's Windows D: drive was available in this session.

@@ -291,7 +291,7 @@ public final class MainController implements AutoCloseable {
             scene.getStylesheets().addAll(root.getScene().getStylesheets());
             loader.<EventDetailController>getController().setEvent(event);
             detailStage = new Stage(); detailStage.initOwner(root.getScene().getWindow());
-            detailStage.setTitle("AuditLens · Event #" + event.key().serial());
+            detailStage.setTitle("Auditd Parser · Event #" + event.key().serial());
             detailStage.setScene(scene); detailStage.setMinWidth(580); detailStage.setMinHeight(500);
             detailStage.show();
         } catch (java.io.IOException ex) { throw new IllegalStateException("Could not load event details view", ex); }
@@ -306,7 +306,11 @@ public final class MainController implements AutoCloseable {
         diagnosticsMetric.setText(n(stats.errors()));
         categoryBreakdown.getChildren().clear(); outcomeBreakdown.getChildren().clear();
         for (var c : EventCategory.values()) categoryBreakdown.getChildren().add(breakdown(c.label(), stats.categories().get(c), stats.totalEvents()));
-        for (var o : EventOutcome.values()) outcomeBreakdown.getChildren().add(breakdown(o.label(), stats.outcomes().get(o), stats.totalEvents()));
+        for (var o : EventOutcome.values()) {
+            var row = breakdown(o.label(), stats.outcomes().get(o), stats.totalEvents());
+            row.getStyleClass().add("outcome-" + o.name().toLowerCase(java.util.Locale.ROOT));
+            outcomeBreakdown.getChildren().add(row);
+        }
         accountingLabel.setText(session == null ? "No import yet." :
             n(session.totalLines()) + " lines  =  " + n(stats.validRecords()) + " valid records  +  " +
             n(stats.errors()) + " malformed  +  " + n(session.ignoredBlankLines()) + " blank");

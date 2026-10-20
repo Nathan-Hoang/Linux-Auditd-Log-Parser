@@ -14,7 +14,7 @@
                 <StackPane styleClass="brand-mark" prefWidth="30" prefHeight="30">
                     <SVGPath content="M3 3 H19 V19 H3 Z M8 7 V15 M12 5 V15 M16 9 V15" styleClass="brand-icon"/>
                 </StackPane>
-                <Label text="AuditLens" styleClass="brand"/>
+                <Label text="Auditd Parser" wrapText="true" styleClass="brand"/>
             </HBox>
             <Label text="LINUX AUDIT ANALYZER" styleClass="brand-caption"/>
             <Region prefHeight="35"/>
@@ -31,8 +31,6 @@
             <Region VBox.vgrow="ALWAYS"/>
             <VBox styleClass="sidebar-note" spacing="6">
                 <Label text="LOCAL WORKSPACE" styleClass="eyebrow"/>
-                <Label text="Your log. Your context." styleClass="sidebar-note-title"/>
-                <Label text="Offline analysis. Original records remain inspectable." wrapText="true" styleClass="muted"/>
             </VBox>
             <Button fx:id="demoButton" text="Load demo dataset" onAction="#loadDemo" styleClass="demo-button" maxWidth="Infinity"/>
             <Label fx:id="providerLabel" text="Preview provider" styleClass="tiny, muted" wrapText="true"/>
@@ -44,7 +42,7 @@
             <padding><Insets top="27" right="26" bottom="16" left="26"/></padding>
             <HBox alignment="TOP_LEFT" spacing="12">
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
-                    <Label text="AUDITLENS  /  ANALYSIS" styleClass="eyebrow"/>
+                    <Label text="AUDITD PARSER  /  ANALYSIS" styleClass="eyebrow"/>
                     <Label fx:id="pageTitle" text="Event workspace" styleClass="page-title"/>
                     <Label fx:id="pageSubtitle" text="A clearer view of what happened on your Linux host." styleClass="muted"/>
                 </VBox>

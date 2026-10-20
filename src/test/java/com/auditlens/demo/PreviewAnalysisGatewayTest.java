@@ -14,6 +14,27 @@ class PreviewAnalysisGatewayTest {
     private final PreviewAnalysisGateway gateway = new PreviewAnalysisGateway();
     @TempDir Path temporary;
 
+    @Test void largeDemoExceedsTwoMiBAndKeepsIndependentEventsAndLineAccounting() throws Exception {
+        var path = Path.of("samples/demo-audit-large.log");
+        assertTrue(Files.size(path) >= 2L * 1024 * 1024);
+        var session = gateway.load(path, p -> { });
+        var stats = gateway.statistics(session);
+        assertEquals(21_760, session.totalLines());
+        assertEquals(20_736, session.validRecords());
+        assertEquals(768, session.issues().size());
+        assertEquals(256, session.ignoredBlankLines());
+        assertEquals(8_192, session.events().size());
+        assertEquals(8_192, session.events().stream().map(EventRow::key).distinct().count());
+        assertEquals(3_072, stats.categories().get(EventCategory.EXECUTION));
+        assertEquals(2_048, stats.categories().get(EventCategory.AUTHENTICATION));
+        assertEquals(1_536, stats.categories().get(EventCategory.FILE_SYSTEM));
+        assertEquals(768, stats.categories().get(EventCategory.SYSTEM));
+        assertEquals(768, stats.categories().get(EventCategory.OTHER));
+        assertEquals(5_888, stats.outcomes().get(EventOutcome.SUCCESS));
+        assertEquals(1_280, stats.outcomes().get(EventOutcome.FAILURE));
+        assertEquals(1_024, stats.outcomes().get(EventOutcome.UNKNOWN));
+    }
+
     @Test void bundledDemoHasReconciledIndependentReferenceCounts() throws Exception {
         var session = gateway.demo(p -> { });
         var stats = gateway.statistics(session);

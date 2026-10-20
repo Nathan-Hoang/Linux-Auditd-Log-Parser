@@ -1,4 +1,4 @@
-# AuditLens — standalone JavaFX UI
+# Auditd Parser — standalone JavaFX UI
 
 Member 4's UI/UX module for the five-person Linux Auditd Log Analyzer project.
 It runs independently, starts with synthetic audit data, and includes a small raw-log
@@ -59,6 +59,31 @@ does not bundle the JDK, JavaFX or native libraries.
 
 The archive includes an initialized local Git repository and an initial commit.
 Run `git log --oneline` after extraction to inspect it. No remote is configured.
+
+## Run with VS Code
+
+1. Open this project folder (the folder containing `pom.xml`) in VS Code.
+2. Install the recommended **Extension Pack for Java** and let Maven project
+   import finish. Use **Java: Configure Java Runtime** to select JDK 21 for this
+   project if VS Code selects another JDK. The Java language server may require
+   a newer tooling JDK; that is separate from the application's JDK 21 runtime.
+3. In **Run and Debug**, select **Run Auditd Parser** and click the green Run
+   button. **F5** runs with debugging; **Ctrl+F5** runs without debugging.
+   Alternatively, open `src/main/java/com/auditlens/app/Launcher.java` and click
+   **Run** above its `main` method.
+
+The second launch configuration starts with an empty workspace. VS Code builds
+the project and resolves runtime dependencies from Maven; no manually installed
+JavaFX SDK path or terminal launch command is needed. First-time dependency
+resolution needs internet access. Use the Java extension's **Run Java**, rather
+than a generic single-file Code Runner action.
+
+The launch configuration uses the existing non-Application `Launcher` and the
+Maven runtime classpath. Future backend code and Maven dependencies will be picked
+up through this same project. Internal `com.auditlens` package names, Maven
+coordinates and `auditlens.*` properties remain stable for team integration.
+
+See [VS Code's Java run/debug documentation](https://code.visualstudio.com/docs/java/java-debugging).
 
 ## What works
 
@@ -144,6 +169,27 @@ The importer does not fetch data, connect to your lab, or modify input files.
 
 `grouping.log` exercises interleaved groups and reused serials across nodes/times.
 `empty.log` and `malformed.log` exercise empty and diagnostic-only imports.
+
+### Large synthetic import fixture
+
+Open `samples/demo-audit-large.log` with the application's **Open log** action
+to exercise a larger dataset. It is over **2 MiB** (2,097,152 bytes), generated
+from 256 copies of the small synthetic fixture with shifted timestamps and serials
+so separate batches do not collapse into the same events. It includes the same
+intentional malformed lines and blank lines as the original fixture.
+
+| Measurement | Expected |
+| --- | ---: |
+| Physical lines | 21,760 |
+| Valid records | 20,736 |
+| Events | 8,192 |
+| Executions / Authentication / File system / System / Other | 3,072 / 2,048 / 1,536 / 768 / 768 |
+| Success / Failure / Unknown | 5,888 / 1,280 / 1,024 |
+| Malformed / Blank lines | 768 / 256 |
+
+Regenerate it with `powershell -NoProfile -File scripts/New-LargeDemo.ps1`.
+This is a reproducible GUI/import test input for backend handoff, not a full
+Auditd grammar conformance corpus. The small startup demo remains unchanged.
 
 ## Project layout
 
