@@ -1,5 +1,8 @@
 # Verification record — 20 October 2026
 
+This is the historical UI-only verification record. For the current Member 3
+implementation and its tests, see [EVENT_PROCESSING_VERIFICATION.md](EVENT_PROCESSING_VERIFICATION.md).
+
 ## Windows follow-up: Auditd Parser name, large fixture and VS Code
 
 Palette follow-up: applied the navy/teal/jasmine/coral/violet palette, inspected

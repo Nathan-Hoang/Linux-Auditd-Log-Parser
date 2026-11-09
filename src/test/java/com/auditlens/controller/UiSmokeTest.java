@@ -1,6 +1,10 @@
 package com.auditlens.controller;
 
 import com.auditlens.api.EventRow;
+import com.auditlens.api.AnalysisGateway;
+import com.auditlens.api.EventFilter;
+import com.auditlens.api.ImportSession;
+import com.auditlens.api.SessionStatistics;
 import com.auditlens.demo.PreviewAnalysisGateway;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -19,6 +23,9 @@ import java.nio.file.Path;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.CountDownLatch;
+import java.util.List;
+import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -50,6 +57,7 @@ class UiSmokeTest {
             fx(() -> {
                 assertEquals("Auditd Parser", ((Label) scene.lookup(".brand")).getText());
                 assertEquals(32, table().getItems().size());
+                assertEquals(controller.currentSession().domainEvents(), controller.currentEvents());
                 assertEquals("32", label("eventsMetric").getText());
                 assertEquals("81 valid records", label("recordsMetric").getText());
                 assertEquals("3", label("diagnosticsMetric").getText());
@@ -93,6 +101,7 @@ class UiSmokeTest {
                 assertTrue(scene.lookup("#openButton").getBoundsInParent().getWidth() > 60);
                 snapshot("compact.png");
                 controller.clearWorkspace(); assertNull(controller.currentSession());
+                assertTrue(controller.currentEvents().isEmpty());
                 assertTrue(table().getItems().isEmpty());
                 assertEquals("0", label("eventsMetric").getText());
                 assertEquals("", ((TextArea) scene.lookup("#issueRaw")).getText());
@@ -105,13 +114,65 @@ class UiSmokeTest {
             fx(() -> {
                 assertEquals(3, table().getItems().size());
                 assertEquals("grouping.log", controller.currentSession().name());
+                assertEquals(3, controller.currentEvents().size());
                 assertFalse(button("openButton").isDisabled());
                 assertFalse(button("clearButton").isDisabled());
                 return null;
             });
+            // Hold a completed worker result before its callback to prove active data cannot leak.
+            var held = new HeldGateway(false);
+            var oldEvents = fx(() -> controller.currentEvents());
+            var oldSession = fx(() -> controller.currentSession());
+            fx(() -> { controller.configure(held); controller.loadDemo(); return null; });
+            assertTrue(held.prepared.await(10, TimeUnit.SECONDS));
+            try {
+                fx(() -> {
+                    assertTrue(controller.isBusy());
+                    assertEquals(oldEvents, controller.currentEvents());
+                    assertSame(oldSession, controller.currentSession());
+                    assertTrue(button("openButton").isDisabled()); assertTrue(button("clearButton").isDisabled());
+                    assertTrue(button("demoButton").isDisabled());
+                    controller.clearWorkspace(); controller.loadDemo(); controller.loadPath(Path.of("samples/empty.log"));
+                    assertEquals(oldEvents, controller.currentEvents());
+                    return null;
+                });
+            } finally { held.release.countDown(); }
+            awaitImport();
+            fx(() -> {
+                assertEquals(32, controller.currentEvents().size());
+                assertEquals(controller.currentSession().domainEvents(), controller.currentEvents());
+                assertEquals(32, table().getItems().size());
+                return null;
+            });
+            // A failure after preparation must retain the entire prior repository and session.
+            var failed = new HeldGateway(true);
+            var beforeFailure = fx(() -> controller.currentSession());
+            fx(() -> { controller.configure(failed); controller.loadDemo(); return null; });
+            assertTrue(failed.prepared.await(10, TimeUnit.SECONDS));
+            failed.release.countDown(); awaitImport();
+            fx(() -> {
+                assertSame(beforeFailure, controller.currentSession());
+                assertEquals(beforeFailure.domainEvents(), controller.currentEvents());
+                assertFalse(button("openButton").isDisabled());
+                controller.configure(new PreviewAnalysisGateway());
+                controller.loadPath(Path.of("samples/empty.log")); return null;
+            });
+            awaitImport();
+            fx(() -> {
+                assertTrue(controller.currentEvents().isEmpty()); assertTrue(table().getItems().isEmpty());
+                assertEquals("empty.log", controller.currentSession().name());
+                controller.loadPath(Path.of("samples/malformed.log")); return null;
+            });
+            awaitImport();
+            fx(() -> {
+                assertTrue(controller.currentEvents().isEmpty());
+                assertEquals(2, controller.currentSession().issues().size()); return null;
+            });
             // Exercise the shipped >2 MiB fixture through the asynchronous UI boundary.
             {
                 var large = Path.of("samples/demo-audit-large.log");
+                var memory = java.lang.management.ManagementFactory.getMemoryMXBean();
+                long heapBefore = memory.getHeapMemoryUsage().getUsed();
                 long begin = System.nanoTime();
                 fx(() -> { controller.loadPath(large); assertTrue(controller.isBusy()); return null; });
                 // Successfully processing this callback while loading demonstrates off-thread work.
@@ -119,17 +180,52 @@ class UiSmokeTest {
                 awaitImport();
                 fx(() -> {
                     assertEquals(8_192, table().getItems().size());
+                    assertEquals(8_192, controller.currentEvents().size());
+                    assertEquals(controller.currentSession().domainEvents(), controller.currentEvents());
                     assertEquals("768", label("diagnosticsMetric").getText());
                     assertEquals("20,736 valid records", label("recordsMetric").getText());
                     return null;
                 });
                 System.out.printf("Large fixture UI import: 20,736 records / 8,192 events in %.3f s%n", (System.nanoTime() - begin) / 1e9);
+                System.out.printf("Observed JVM heap before/after import: %.1f / %.1f MiB (not peak or retained-only memory)%n",
+                    heapBefore / 1048576.0, memory.getHeapMemoryUsage().getUsed() / 1048576.0);
             }
+            var cancelled = new HeldGateway(false);
+            var beforeCancel = fx(() -> controller.currentSession());
+            fx(() -> { controller.configure(cancelled); controller.loadDemo(); return null; });
+            assertTrue(cancelled.prepared.await(10, TimeUnit.SECONDS));
+            fx(() -> { controller.close(); return null; });
+            cancelled.release.countDown(); awaitImport();
+            fx(() -> {
+                assertSame(beforeCancel, controller.currentSession());
+                assertEquals(beforeCancel.domainEvents(), controller.currentEvents()); return null;
+            });
             assertTrue(uncaught.isEmpty(), () -> "Uncaught JavaFX error: " + uncaught);
         } finally {
             fx(() -> { if (controller != null) controller.close(); for (var window : java.util.List.copyOf(Window.getWindows())) window.hide(); return null; });
             Platform.exit();
         }
+    }
+
+    private static final class HeldGateway implements AnalysisGateway {
+        final CountDownLatch prepared = new CountDownLatch(1), release = new CountDownLatch(1);
+        final PreviewAnalysisGateway delegate = new PreviewAnalysisGateway();
+        final boolean fail;
+        HeldGateway(boolean fail) { this.fail = fail; }
+        @Override public ImportSession demo(Consumer<Progress> progress) throws Exception {
+            assertFalse(Platform.isFxApplicationThread());
+            var result = delegate.demo(progress);
+            prepared.countDown();
+            if (!release.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("Test worker was not released");
+            if (fail) throw new IllegalStateException("Simulated import failure after preparation");
+            return result;
+        }
+        @Override public ImportSession load(Path path, Consumer<Progress> progress) throws Exception {
+            return delegate.load(path, progress);
+        }
+        @Override public List<EventRow> search(List<EventRow> events, EventFilter filter) { return delegate.search(events, filter); }
+        @Override public SessionStatistics statistics(ImportSession session) { return delegate.statistics(session); }
+        @Override public String modeLabel() { return "Controlled import test"; }
     }
 
     private void awaitImport() throws Exception {

@@ -51,4 +51,7 @@ named colors for future group changes.
 Present FXML, CSS, controller orchestration, task lifecycle and view adaptation
 as Member 4's implementation. Show `AnalysisGateway` to explain separation from
 the parser/domain/service modules. Preview fixtures/provider are scaffolding that
-allows independent UI development and should be described that way.
+allows independent UI development and should be described that way. Since the
+Section 1.5 implementation, the preview reader delegates reconstruction and
+classification to Member 3's services; those services and the repository are no
+longer preview scaffolding. See `EVENT_PROCESSING.md` for the ownership boundary.

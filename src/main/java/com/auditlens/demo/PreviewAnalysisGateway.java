@@ -1,6 +1,10 @@
 package com.auditlens.demo;
 
 import com.auditlens.api.*;
+import com.auditlens.model.AuditRecord;
+import com.auditlens.model.EventKey;
+import com.auditlens.service.EventAssembler;
+import com.auditlens.service.EventClassifier;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -18,7 +22,7 @@ import java.util.regex.Pattern;
  * Small, replaceable preview provider so the UI runs before teammates finish their
  * modules. Supports raw text records only; preserves evidence without decoding
  * hex strings, resolving UIDs, interpreting syscall numbers or making threat verdicts.
- * This is not the final domain/parser implementation.
+ * Reading remains a preview subset; assembly and classification use the production module.
  */
 public final class PreviewAnalysisGateway implements AnalysisGateway {
     private static final long MAX_BYTES = 64L * 1024 * 1024;
@@ -27,11 +31,9 @@ public final class PreviewAnalysisGateway implements AnalysisGateway {
         "^(?:node=(\\S+)\\s+)?type=([A-Z0-9_]+)\\s+msg=audit\\((\\d+)\\.(\\d{1,9}):(\\d+)\\):\\s*(.*)$");
     private static final Pattern FIELD = Pattern.compile("([A-Za-z_][A-Za-z0-9_\\[\\]]*)=(?:\"([^\"]*)\"|'([^']*)'|(\\S+))");
     private static final Set<String> AUTH = Set.of("USER_AUTH", "USER_ACCT", "USER_LOGIN", "LOGIN");
-    private static final Set<String> SYSTEM = Set.of("SYSTEM_BOOT", "SYSTEM_SHUTDOWN", "SERVICE_START", "SERVICE_STOP");
+    private final EventAssembler assembler = new EventAssembler(new EventClassifier());
 
-    private record Parsed(EventKey key, RecordRow row, Map<String, String> fields) { }
-
-    @Override public String modeLabel() { return "Preview provider"; }
+    @Override public String modeLabel() { return "Event processing / preview reader"; }
 
     @Override public ImportSession load(Path path, Consumer<Progress> progress) throws IOException {
         if (!Files.isRegularFile(path)) throw new IOException("Choose a readable, regular log file.");
@@ -52,16 +54,16 @@ public final class PreviewAnalysisGateway implements AnalysisGateway {
     private ImportSession read(BufferedReader reader, String name, String source, boolean demo,
                                Consumer<Progress> progress) throws IOException {
         progress.accept(new Progress(-1, "Reading audit records…"));
-        var groups = new LinkedHashMap<EventKey, List<Parsed>>();
+        var records = new ArrayList<AuditRecord>();
         var issues = new ArrayList<ParseIssue>();
         int lines = 0, blanks = 0;
         for (String raw; (raw = reader.readLine()) != null;) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException("Import interrupted");
             lines++;
             if (lines > MAX_LINES) throw new IOException("Preview imports are limited to 200,000 lines.");
-            if (lines == 1 && raw.startsWith("\uFEFF")) raw = raw.substring(1);
-            if (raw.isBlank()) { blanks++; continue; }
-            var header = HEADER.matcher(raw);
+            String headerText = lines == 1 && raw.startsWith("\uFEFF") ? raw.substring(1) : raw;
+            if (headerText.isBlank()) { blanks++; continue; }
+            var header = HEADER.matcher(headerText);
             if (!header.matches()) {
                 issues.add(new ParseIssue(lines, "Expected raw type=… msg=audit(seconds.fraction:serial): record", raw));
                 continue;
@@ -70,92 +72,40 @@ public final class PreviewAnalysisGateway implements AnalysisGateway {
                 var nanos = (header.group(4) + "000000000").substring(0, 9);
                 var timestamp = Instant.ofEpochSecond(Long.parseLong(header.group(3)), Long.parseLong(nanos));
                 var key = new EventKey(header.group(1), timestamp, Long.parseLong(header.group(5)));
-                var parsed = new Parsed(key, new RecordRow(lines, header.group(2), raw), fields(header.group(6)));
-                groups.computeIfAbsent(key, ignored -> new ArrayList<>()).add(parsed);
+                records.add(new AuditRecord(header.group(2), key, fields(header.group(2), header.group(6)), raw, lines));
             } catch (IllegalArgumentException | java.time.DateTimeException ex) {
                 issues.add(new ParseIssue(lines, "Invalid audit timestamp or event serial", raw));
             }
             if (lines % 512 == 0) progress.accept(new Progress(-1, "Read " + lines + " lines…"));
         }
         progress.accept(new Progress(-1, "Reconstructing events…"));
-        var events = new ArrayList<EventRow>();
-        for (var group : groups.values()) {
-            if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException("Import interrupted");
-            events.add(classify(group));
-        }
-        events.sort(Comparator.comparing((EventRow e) -> e.key().timestamp())
-            .thenComparingLong(e -> e.key().serial()).thenComparing(e -> e.key().node()));
+        var events = assembler.assemble(records);
         progress.accept(new Progress(1, "Ready"));
         return new ImportSession(name, source, events, issues, lines, blanks, demo);
     }
 
-    private Map<String, String> fields(String tail) {
+    private Map<String, String> fields(String type, String tail) {
         var result = new LinkedHashMap<String, String>();
+        var ambiguous = new HashSet<String>();
         var matcher = FIELD.matcher(tail);
         while (matcher.find()) {
             var value = matcher.group(2) != null ? matcher.group(2) :
                 matcher.group(3) != null ? matcher.group(3) : matcher.group(4);
-            result.putIfAbsent(matcher.group(1), value);
+            if (result.putIfAbsent(matcher.group(1), value) != null) ambiguous.add(matcher.group(1));
         }
         // Common USER_AUTH msg='op=… acct="…" res=failed' envelope.
-        if (result.containsKey("msg")) {
+        if (AUTH.contains(type) && result.containsKey("msg") && !ambiguous.contains("msg")) {
             var nested = FIELD.matcher(result.get("msg"));
-            while (nested.find()) result.putIfAbsent(nested.group(1),
-                nested.group(2) != null ? nested.group(2) : nested.group(3) != null ? nested.group(3) : nested.group(4));
-        }
-        return result;
-    }
-
-    private EventRow classify(List<Parsed> records) {
-        var types = new LinkedHashSet<String>();
-        var all = new LinkedHashMap<String, String>();
-        var paths = new ArrayList<String>();
-        var outcomes = EnumSet.noneOf(EventOutcome.class);
-        for (var record : records) {
-            String type = record.row.type();
-            types.add(type); record.fields.forEach(all::putIfAbsent);
-            if (type.equals("PATH") && record.fields.containsKey("name")) paths.add(record.fields.get("name"));
-            String status = type.equals("SYSCALL") ? record.fields.get("success") :
-                AUTH.contains(type) || SYSTEM.contains(type) ? record.fields.get("res") : null;
-            if (status != null) switch (status.toLowerCase(Locale.ROOT)) {
-                case "yes", "success" -> outcomes.add(EventOutcome.SUCCESS);
-                case "no", "failed", "failure" -> outcomes.add(EventOutcome.FAILURE);
-                default -> { }
+            while (nested.find()) {
+                String value = nested.group(2) != null ? nested.group(2) : nested.group(3) != null ? nested.group(3) : nested.group(4);
+                if (result.putIfAbsent(nested.group(1), value) != null) ambiguous.add(nested.group(1));
             }
         }
-        EventCategory category = types.contains("EXECVE") ? EventCategory.EXECUTION :
-            types.stream().anyMatch(AUTH::contains) ? EventCategory.AUTHENTICATION :
-            types.stream().anyMatch(SYSTEM::contains) ? EventCategory.SYSTEM :
-            types.contains("PATH") ? EventCategory.FILE_SYSTEM : EventCategory.OTHER;
-        var outcome = outcomes.size() == 1 ? outcomes.iterator().next() : EventOutcome.UNKNOWN;
-        String process = all.getOrDefault("exe", all.getOrDefault("comm", "Unknown"));
-        String user = all.getOrDefault("acct", all.containsKey("uid") ? "uid:" + all.get("uid") : "Unknown");
-        var details = new LinkedHashMap<String, String>();
-        details.put("Record types", String.join(" · ", types));
-        details.put("Executable", process);
-        if (all.containsKey("uid")) details.put("UID", all.get("uid"));
-        if (all.containsKey("auid")) details.put("Audit UID", all.get("auid"));
-        if (all.containsKey("pid")) details.put("PID", all.get("pid"));
-        if (all.containsKey("ppid")) details.put("Parent PID", all.get("ppid"));
-        if (all.containsKey("addr")) details.put("Source address", all.get("addr"));
-        if (all.containsKey("terminal")) details.put("Terminal", all.get("terminal"));
-        if (all.containsKey("cwd")) details.put("Working directory", all.get("cwd"));
-        if (!paths.isEmpty()) details.put("Paths", String.join("\n", paths));
-        if (all.containsKey("unit")) details.put("Service", all.get("unit"));
-        var args = new ArrayList<String>();
-        for (var record : records) if (record.row.type().equals("EXECVE"))
-            for (int i = 0; i < 128 && record.fields.containsKey("a" + i); i++) args.add(record.fields.get("a" + i));
-        if (!args.isEmpty()) details.put("Command (preview)", String.join(" ", args));
-        if (outcomes.size() > 1) details.put("Outcome note", "Conflicting explicit results; outcome left Unknown");
-        String summary = switch (category) {
-            case EXECUTION -> "Executed " + process;
-            case AUTHENTICATION -> "Authentication-related activity for " + user;
-            case FILE_SYSTEM -> paths.isEmpty() ? "File-related activity" : paths.getFirst();
-            case SYSTEM -> all.containsKey("unit") ? "Service activity · " + all.get("unit") : String.join(", ", types);
-            case OTHER -> "Audit record · " + String.join(", ", types);
-        };
-        return new EventRow(records.getFirst().key, category, outcome, user, process, summary,
-            records.stream().map(Parsed::row).toList(), details);
+        // Never promote an ambiguous repeated result to authoritative evidence.
+        // Repeated identity fields retain the preview's first-value convention.
+        if (ambiguous.contains("success")) result.remove("success");
+        if (ambiguous.contains("res")) result.remove("res");
+        return result;
     }
 
     @Override public List<EventRow> search(List<EventRow> events, EventFilter filter) {

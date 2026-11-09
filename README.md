@@ -1,8 +1,12 @@
-# Auditd Parser — standalone JavaFX UI
+# Auditd Parser — JavaFX UI and event processing
 
-UI/UX module for the five-person Linux Auditd Log Analyzer project.
-It runs independently, starts with synthetic audit data, and includes a small raw-log
-preview provider so the interface is usable before the team's backend is ready.
+JavaFX UI and Member 3's event reconstruction, classification and in-memory storage
+for the five-person Linux Auditd Log Analyzer project. The application starts with
+synthetic audit data. Its limited raw-log preview reader now feeds the real
+`EventAssembler` and `EventClassifier`; successful imports populate `EventRepository`.
+
+See [Section 1.5 implementation and acceptance mapping](docs/EVENT_PROCESSING.md)
+and [the verification record](docs/EVENT_PROCESSING_VERIFICATION.md).
 
 The interface uses your five colors, square geometry, thin dividers, an event stream,
 an adjacent inspector, and dedicated Statistics and Diagnostics screens. It is a
@@ -22,7 +26,7 @@ native JavaFX desktop application with FXML and CSS.
    mvn -version
    ```
 
-   Maven must report Java **21 or newer**. It uses `JAVA_HOME` when that variable is
+   Maven must report Java **25 or newer**. It uses `JAVA_HOME` when that variable is
    set; `java -version` alone does not establish which JDK Maven uses.
 3. Build/test and launch:
 
@@ -34,12 +38,10 @@ native JavaFX desktop application with FXML and CSS.
 You can also double-click `run.cmd`. The first run needs internet to download Maven
 dependencies. After dependencies are cached, `mvn -o javafx:run` runs offline.
 
-The project deliberately pins **JavaFX 21.0.6** and **ControlsFX 11.2.2** for JDK 21.
-Your separately installed OpenJFX 24.0.1 SDK is not used by this Maven build.
-**JavaFX 24 requires JDK 22 or later**, so wiring it to JDK 21 would fail.
-ControlsFX is a library, not a standalone program to install or put on PATH;
-Maven downloads it automatically. These are pinned, tested versions, not a claim
-that they are the newest releases.
+The project targets Java 25, the current LTS, and retains its pinned
+**JavaFX 21.0.6** and **ControlsFX 11.2.2** dependencies. This runtime upgrade
+does not change the UI dependency baseline. ControlsFX is a library, not a
+standalone program to install or put on PATH; Maven downloads it automatically.
 
 To see dependency versions:
 
@@ -64,9 +66,9 @@ Run `git log --oneline` after extraction to inspect it. No remote is configured.
 
 1. Open this project folder (the folder containing `pom.xml`) in VS Code.
 2. Install the recommended **Extension Pack for Java** and let Maven project
-   import finish. Use **Java: Configure Java Runtime** to select JDK 21 for this
+   import finish. Use **Java: Configure Java Runtime** to select JDK 25 for this
    project if VS Code selects another JDK. The Java language server may require
-   a newer tooling JDK; that is separate from the application's JDK 21 runtime.
+   a newer tooling JDK; that is separate from the application's JDK 25 runtime.
 3. In **Run and Debug**, select **Run Auditd Parser** and click the green Run
    button. **F5** runs with debugging; **Ctrl+F5** runs without debugging.
    Alternatively, open `src/main/java/com/auditlens/app/Launcher.java` and click
@@ -119,8 +121,10 @@ resized and sorted. Font fallback differs by operating system.
 
 ## Preview data and parser boundary
 
-The UI is your module. `demo/PreviewAnalysisGateway` is a disposable preview adapter,
-not a replacement for Members 2, 3 and 5's final parser, assembler and services.
+`demo/PreviewAnalysisGateway` retains a replaceable preview reader and the existing
+search/statistics adapter. It delegates grouping and classification to Member 3's
+`service` classes. The final Member 2 parser and Member 5 services can replace those
+remaining preview operations without rewriting the event-processing module or UI.
 
 It reads UTF-8 **raw Auditd text**, optionally prefixed by `node=...`, for example:
 
@@ -140,7 +144,9 @@ arbitrary syslog/journal prefixes, the complete Auditd escaping/grammar, hex dec
 chunked EXECVE reconstruction, syscall architecture/name resolution, UID-to-account
 resolution, every result-field convention, or completeness detection. Some values
 can only be inspected in raw records. Basic flattened fields can lose repeated keys;
-raw records remain authoritative. The display command is best effort and may not
+repeated result fields are omitted rather than trusted, and nested fields are read
+only from the supported authentication `msg` envelope. Raw records remain authoritative.
+The display command is best effort and may not
 reproduce original shell quoting. Some filesystem events can be incomplete executions.
 If a merged input has no trustworthy node identity, identical timestamp/serial values
 from different hosts can still be ambiguous.
@@ -197,14 +203,17 @@ Auditd grammar conformance corpus. The small startup demo remains unchanged.
 src/main/java/com/auditlens/
   app/          Entry point and dependency wiring
   api/          Immutable presentation DTOs and AnalysisGateway contract
+  model/        Immutable records, event identity, enums and five event subclasses
+  service/      EventAssembler and EventClassifier (no JavaFX dependencies)
+  repository/   EventRepository and snapshot-based InMemoryEventRepository
   controller/   MainController and EventDetailController
-  demo/         Replaceable preview importer/search/statistics adapter
+  demo/         Preview reader/search/statistics adapter using the event services
   view/         Shared presentation components
 src/main/resources/com/auditlens/
   view/         main.fxml, event-details.fxml
   theme/        auditlens.css
   demo/         Synthetic demo audit log
-src/test/java/  Preview contract tests and opt-in JavaFX smoke test
+src/test/java/  Service, repository, integration, preview and opt-in JavaFX tests
 samples/       Small logs for manual testing
 docs/          Integration, design, acceptance and verification notes
 ```
@@ -217,10 +226,11 @@ open controller packages to `javafx.fxml` and update the launcher configuration.
 ## Integrate with your teammates
 
 See [docs/INTEGRATION.md](docs/INTEGRATION.md). Implement `AnalysisGateway`, map the
-team's domain objects into the immutable UI DTOs and change one injection in
-`AuditLensApp`. The controllers do not parse log records or implement matching rules.
-The standalone `api` classes belong to the presentation boundary; they do not impose
-a second domain hierarchy on the team's application.
+parser output into `model.AuditRecord`, assemble domain events, and return an
+`ImportSession`. Its presentation rows are derived once through `EventRowMapper`.
+Change the gateway injection in `AuditLensApp` when the remaining backend is ready.
+The controller owns the active repository and commits completed imports on the UI
+thread. Existing `api` keys/enums remain presentation values mapped from `model`.
 
 ## Test
 
@@ -239,12 +249,12 @@ The completed build/test record is in [docs/VERIFICATION.md](docs/VERIFICATION.m
 
 ## Troubleshooting
 
-- **`release version 21 not supported`:** Maven is using an older JDK. Correct
-  `JAVA_HOME` to your Liberica JDK 21 root (not its `bin` directory), reopen your
+- **`release version 25 not supported`:** Maven is using an older JDK. Correct
+  `JAVA_HOME` to your JDK 25 root (not its `bin` directory), reopen your
   terminal and check `mvn -version`.
-- **Class-file version / `javafx.base` cannot be read:** remove manual JavaFX 24
-  SDK VM options from this project's run configuration. Launch using Maven and
-  the dependencies in this `pom.xml`. No SDK `--module-path` is needed.
+- **Class-file version / `javafx.base` cannot be read:** remove manual JavaFX SDK
+  VM options from this project's run configuration. Launch using Maven and the
+  dependencies in this `pom.xml`. No SDK `--module-path` is needed.
 - **ControlsFX not found:** reimport the Maven project or run `mvn -U test`.
   You do not need a global ControlsFX installation.
 - **JavaFX runtime components are missing:** use `mvn javafx:run` or `run.cmd`,
@@ -256,6 +266,5 @@ The completed build/test record is in [docs/VERIFICATION.md](docs/VERIFICATION.m
 - **Input appears only in Diagnostics:** use the supported raw Auditd format or
   connect the group's full parser. The prototype is transparent about its limits.
 
-Sources for environment decisions: [JavaFX 24 release highlights](https://openjfx.io/highlights/24/),
-[JavaFX with Maven](https://openjfx.io/openjfx-docs/), and
+Sources: [JavaFX with Maven](https://openjfx.io/openjfx-docs/) and
 [ControlsFX 11.2.2 API](https://controlsfx.github.io/javadoc/11.2.2/index.html).
