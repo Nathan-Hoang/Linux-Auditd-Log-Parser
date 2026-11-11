@@ -1,4 +1,27 @@
-# Auditd Parser — standalone JavaFX UI
+# Auditd Parser — Java 21 / Maven
+
+## Đầu việc số 2: Auditd parser
+
+Đã bổ sung module parser độc lập theo phần Member 2 của kế hoạch: `LogParser`,
+`AuditdLogParser`, `ParseResult`, `ParseError`, `AuditTimestampParser`,
+`AuditFieldParser`, fixtures và kiểm thử. Module dùng Java thuần, giữ nguyên
+raw log, phân biệt lỗi file với lỗi từng dòng và giữ record type chưa biết.
+
+Hướng dẫn chạy, hợp đồng API, giới hạn định dạng và ghi chú thuyết trình:
+**[docs/PARSER.md](docs/PARSER.md)**. Giao diện hiện tại vẫn dùng preview adapter;
+module parser bàn giao riêng để ghép với assembler của thành viên 3.
+
+Nhóm dùng **Liberica JDK 21 Full** (có JavaFX/LibericaFX) và Maven. Tải tại
+[BellSoft](https://bell-sw.com/pages/downloads/), chọn **JDK 21 LTS → Full JDK**,
+đúng hệ điều hành và kiến trúc. Maven vẫn quản lý các dependency JavaFX của UI
+để mọi máy dùng cùng phiên bản.
+
+```powershell
+.\mvnw.cmd clean verify
+java -cp target/classes com.auditlens.parser.AuditdParserCli samples/demo-audit.log
+```
+
+## Existing JavaFX UI
 
 UI/UX module for the five-person Linux Auditd Log Analyzer project.
 It runs independently, starts with synthetic audit data, and includes a small raw-log
@@ -22,7 +45,7 @@ native JavaFX desktop application with FXML and CSS.
    mvn -version
    ```
 
-   Maven must report Java **21 or newer**. It uses `JAVA_HOME` when that variable is
+   Maven must report Java **21**, using **Liberica JDK 21 Full**. It uses `JAVA_HOME` when that variable is
    set; `java -version` alone does not establish which JDK Maven uses.
 3. Build/test and launch:
 
@@ -170,6 +193,12 @@ The importer does not fetch data, connect to your lab, or modify input files.
 `grouping.log` exercises interleaved groups and reused serials across nodes/times.
 `empty.log` and `malformed.log` exercise empty and diagnostic-only imports.
 
+For a successful import without diagnostics, use `samples/demo-audit-clean.log`.
+This copy excludes the three deliberately malformed lines (14, 50 and 84) from
+the original demo: 82 physical lines, 81 valid records, 1 blank and 0 errors.
+The excluded records have not been reconstructed or assigned invented timestamps.
+The original fixture remains available for testing diagnostics.
+
 ### Large synthetic import fixture
 
 Open `samples/demo-audit-large.log` with the application's **Open log** action
@@ -199,12 +228,16 @@ src/main/java/com/auditlens/
   api/          Immutable presentation DTOs and AnalysisGateway contract
   controller/   MainController and EventDetailController
   demo/         Replaceable preview importer/search/statistics adapter
+  model/        Java-only AuditRecord, EventKey and ParseError contracts
+  parser/       Member 2: LogParser, AuditdLogParser, ParseResult and CLI
+  util/         Exact timestamp parsing and quoted/nested field extraction
   view/         Shared presentation components
 src/main/resources/com/auditlens/
   view/         main.fxml, event-details.fxml
   theme/        auditlens.css
   demo/         Synthetic demo audit log
-src/test/java/  Preview contract tests and opt-in JavaFX smoke test
+src/test/java/  Parser/helper/CLI tests, preview tests and opt-in JavaFX smoke test
+src/test/resources/parser/  Member 2 mixed valid/malformed/unknown fixture
 samples/       Small logs for manual testing
 docs/          Integration, design, acceptance and verification notes
 ```

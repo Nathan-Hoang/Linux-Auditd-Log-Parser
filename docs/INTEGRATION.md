@@ -1,5 +1,13 @@
 # Team integration contract
 
+Member 2's production parser is now available as `com.auditlens.parser.LogParser`
+implemented by `AuditdLogParser`. It returns `ParseResult` using the Java-only
+`com.auditlens.model.AuditRecord`, `EventKey` and `ParseError` contracts.
+See [PARSER.md](PARSER.md) for API examples, encoding, diagnostics and supported
+grammar. These minimal domain contracts can be shared with Member 1; they are
+distinct from the existing `api` presentation DTOs. The existing UI preview
+adapter remains available until Member 3's assembler is connected.
+
 This project implements the UI/UX assignment. `com.auditlens.api` contains
 presentation DTOs. Keep the team's actual model, repository and services in their
 agreed packages; adapt them at the gateway rather than duplicating their inheritance
