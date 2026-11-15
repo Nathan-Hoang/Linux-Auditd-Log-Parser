@@ -13,7 +13,7 @@ import com.auditlens.service.SearchService;
 import com.auditlens.service.StatisticsService;
 
 import java.util.EnumMap;
-import java.util.IdentityHashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -59,11 +59,18 @@ public final class SessionQueries {
         if (session == null) return List.of();
         var matches = searchDomain(session, toDomainFilter(filter));
         if (matches.size() == session.domainEvents().size()) return session.events();
-        var position = new IdentityHashMap<AuditEvent, Integer>(session.domainEvents().size() * 2);
         var domain = session.domainEvents();
-        for (int i = 0; i < domain.size(); i++) position.put(domain.get(i), i);
         var rows = session.events();
-        return matches.stream().map(event -> rows.get(position.get(event))).toList();
+        var result = new ArrayList<EventRow>(matches.size());
+        int next = 0;
+        // Preserve each occurrence even when the same object appears more than once.
+        for (int i = 0; i < domain.size() && next < matches.size(); i++) {
+            if (domain.get(i) == matches.get(next)) {
+                result.add(rows.get(i));
+                next++;
+            }
+        }
+        return List.copyOf(result);
     }
 
     /** Event statistics for the complete dataset of a session (empty for null). */

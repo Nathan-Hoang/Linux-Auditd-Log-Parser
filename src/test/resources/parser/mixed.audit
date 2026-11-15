@@ -1,0 +1,8 @@
+node=host-a type=SYSCALL msg=audit(1792483200.123456789:42): success=yes uid=1000 exe="/usr/bin/my tool"
+type=USER_AUTH msg=audit(1792483200.1:43): pid=8 uid=0 msg='op=PAM:authentication acct="alice smith" terminal=ssh res=failed'
+
+not an audit record
+node=host-b type=FUTURE_RECORD msg=audit(1792483200:42): note="retained unknown type" opaque-fragment
+type=EXECVE msg=audit(1792483201.000000001:44): argc=2 a0="echo" a1="unterminated
+type=PATH msg=audit(1792483201.125:45): item=0 name="/tmp/hello world" name="/tmp/second" rawhex=2F746D70
+type=EOE msg=audit(1792483202.0:46):

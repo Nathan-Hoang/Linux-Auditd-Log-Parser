@@ -62,4 +62,17 @@ class SessionQueriesTest {
         assertEquals(0, stats.validRecords());
         assertTrue(stats.categories().values().stream().allMatch(v -> v == 0));
     }
+
+    @Test void filteredRepeatedInstancesKeepTheirOwnPresentationRowOccurrences() {
+        var originals = MockEvents.all();
+        var a = originals.get(0);
+        var b = originals.get(1);
+        var events = List.of(a, b, a);
+        int records = events.stream().mapToInt(e -> e.getRecords().size()).sum();
+        var repeated = new ImportSession("repeated.log", "regression", events, List.of(), records, 0, false);
+        var rows = queries.search(repeated, new com.auditlens.api.EventFilter("", EventCategory.EXECUTION, null));
+        assertEquals(2, rows.size());
+        assertSame(repeated.events().get(0), rows.get(0));
+        assertSame(repeated.events().get(2), rows.get(1));
+    }
 }

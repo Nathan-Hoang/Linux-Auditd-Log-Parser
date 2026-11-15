@@ -1,5 +1,11 @@
 # Verification record — 20 October 2026
 
+## Integrated build - 15 November 2026
+
+Current production parser -> assembler/classifier -> repository -> domain queries
+-> GUI validation is recorded in [MERGE_LOG.md](MERGE_LOG.md). Older sections below
+describe the standalone UI and earlier branch history.
+
 This is the historical UI-only verification record. For the current Member 3
 implementation and its tests, see [EVENT_PROCESSING_VERIFICATION.md](EVENT_PROCESSING_VERIFICATION.md).
 

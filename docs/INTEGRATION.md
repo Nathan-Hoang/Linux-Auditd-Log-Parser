@@ -1,21 +1,25 @@
 # Team integration contract
 
-This project implements the UI plus Member 3's reconstruction, classification and
-repository. `com.auditlens.model` supplies the minimal domain baseline needed by
-those services. `com.auditlens.api` contains presentation values and the immutable
-completed-import envelope. See [EVENT_PROCESSING.md](EVENT_PROCESSING.md) for the
-Section 1.5 contract, supported evidence and acceptance-test mapping.
+The running application integrates Member 2's parser, Member 3's event processing
+and repository, Member 5's search/statistics, and the existing JavaFX UI.
+`com.auditlens.model` is their shared Java-only domain contract.
+`com.auditlens.api` contains presentation values and the completed-import envelope.
+Current runtime: Java 21, JavaFX 21.0.6 and ControlsFX 11.2.2.
+See [MERGE_LOG.md](MERGE_LOG.md) for integration decisions and validation.
 
 ## Wiring
 
-1. Implement `com.auditlens.api.AnalysisGateway` in a new team integration package.
-2. Supply the group's `LogParser`, the implemented `EventAssembler`, and the group's
-   `SearchService` and `StatisticsService` through its constructor. Do not pass the
-   active repository to worker operations.
-3. In `AuditLensApp.start`, replace `new PreviewAnalysisGateway()` with your adapter.
-4. Preserve `MainController.configure(...)`; the FXML and theme need no rewrite.
-5. Return a clear `modeLabel()` for the real provider. The source strip uses this
-   label automatically, so connecting the adapter needs no controller rewrite.
+1. `AuditLensApp` configures `IntegratedAnalysisGateway`.
+2. The gateway holds `LogParser`, `EventAssembler` and `SessionQueries`. Its default
+   constructor supplies AuditdLogParser, EventClassifier, SearchService and
+   StatisticsService. An injectable constructor supports testing.
+3. Open parses the chosen file and assembles a completed ImportSession. Demo copies
+   the bundled resource to a temporary file and calls the same parser; the temporary
+   file is removed on success or failure. The Path parser contract is unchanged.
+4. Search delegates through SessionQueries to domain SearchService. Statistics
+   delegates to domain StatisticsService and combines event counts with metadata.
+5. The controller owns active storage. Workers never hold the repository.
+   PreviewAnalysisGateway remains only for legacy comparison tests.
 
 ## Operations and threading
 
@@ -23,7 +27,7 @@ Section 1.5 contract, supported evidence and acceptance-test mapping.
 | --- | --- | --- |
 | `load(path, progress)` | Import worker | Read/parse/assemble into a new immutable ImportSession. Throw file-level errors. Return line diagnostics for recoverable errors. Do not mutate active data or call JavaFX. |
 | `demo(progress)` | Import worker | Return the deterministic demonstration session. Keep useful for UI development after integration. |
-| `search(events, filter)` | JavaFX thread | Return matching EventRow references without mutating input. AND together all selected conditions. Keep this quick. |
+| `search(session, filter)` | JavaFX thread | Query domain events; return matching session row occurrences without mutation. Null session means empty. Combine conditions using AND. |
 | `statistics(session)` | JavaFX thread | Return complete-dataset statistics; handle null as the empty state. Keep this quick. |
 | `modeLabel()` | JavaFX thread | Return the provider name for the sidebar. |
 
@@ -53,6 +57,28 @@ not concurrent repository access or database transactions.
 For large-scale imports beyond this prototype's limits, make search asynchronous
 with generation IDs or cancellation before replacing this quick UI-thread query
 contract. Do not let an older search overwrite a more recent result.
+
+## Outcome extraction contract
+
+The generic `AuditFieldParser.parse(body)` remains a first-value convenience view.
+Production parsing uses `parseRecord(recordType, body)`, which tracks duplicate
+keys and scopes before passing results to the classifier. Only top-level SYSCALL
+success and system res are supported; authentication res may also come from one
+unambiguous msg envelope. Repeated results or overlapping authentication result
+scopes are omitted, leaving UNKNOWN. Unsupported nested results cannot establish
+success. Full original text remains available.
+
+GUI imports retain the 64 MiB/200,000-line limits. The line-count limit is checked
+on the completed parse result before assembly; standalone parser/CLI behavior is
+unchanged. The parser holds records in memory, rather than streaming unbounded
+files into a repository.
+
+## Search contract change
+
+`AnalysisGateway.search` now accepts ImportSession instead of List<EventRow>.
+Domain services access actual events without a worker-mutated cached dataset.
+The controller, preview adapter and test doubles have been migrated. Projection
+preserves each occurrence even when a domain object occurs multiple times.
 
 ## Domain → presentation mapping
 

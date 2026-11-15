@@ -1,5 +1,13 @@
 # Triển khai mục 1.5 — tái dựng, phân loại và lưu trữ event
 
+## Integration update - 15 November 2026
+
+The running application now selects IntegratedAnalysisGateway with Member 2's real
+parser and Member 5's search/statistics. Preview-reader descriptions below record
+the original Member 3 implementation; that reader is now kept only for comparison
+tests. Java 21 is the current runtime and compiler target. See INTEGRATION.md and
+MERGE_LOG.md for current contracts, outcome safeguards and combined validation.
+
 Nguồn yêu cầu: `Auditd_Log_Analyzer.pdf`, mục 1.5 (trang 2), các hợp đồng liên quan
 ở mục 2.1, 3.1–3.2, 3.8, 4.1, 4.4–4.6, 5.1–5.4 và tiêu chí AT-01/02/03/07
 ở mục 8. Tài liệu này mô tả module đã triển khai, các quyết định cần bàn giao cho
@@ -162,7 +170,7 @@ tra điểm tích hợp, không mở rộng phạm vi triển khai sang module t
 
 ## Chạy kiểm thử
 
-Yêu cầu Maven dùng JDK 25 như cấu hình hiện tại. Không đổi phiên bản JDK/JavaFX/ControlsFX.
+Yêu cầu Maven dùng JDK 21. JavaFX 21.0.6 và ControlsFX 11.2.2 do Maven cung cấp.
 
 ```powershell
 # Chỉ module 1.5 và adapter tích hợp, không cần khởi động JavaFX

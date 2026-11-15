@@ -238,7 +238,7 @@ public final class MainController implements AutoCloseable {
         sourceName.setText(session.name());
         sourceName.setTooltip(new Tooltip(session.source()));
         sourceBadge.setText(session.demonstration() ? "DEMO" : "LOCAL LOG");
-        sourceHint.setText(session.demonstration() ? "Synthetic audit trail · preview data" : gateway.modeLabel() + " · original lines retained");
+        sourceHint.setText(session.demonstration() ? "Synthetic audit trail · demo data" : gateway.modeLabel() + " · original lines retained");
         resetFilters(); refreshStatistics(); showEvents(); updateActions();
     }
 
@@ -260,7 +260,7 @@ public final class MainController implements AutoCloseable {
         if (gateway == null) return;
         var selected = eventTable.getSelectionModel().getSelectedItem();
         var filter = new EventFilter(searchField.getText(), categoryFilter.getValue().value(), outcomeFilter.getValue().value());
-        var results = gateway.search(session == null ? List.of() : session.events(), filter);
+        var results = gateway.search(session, filter);
         visibleRows.setAll(results);
         if (selected != null && results.contains(selected)) eventTable.getSelectionModel().select(selected);
         else if (!results.isEmpty()) eventTable.getSelectionModel().selectFirst();

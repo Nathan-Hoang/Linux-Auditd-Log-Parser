@@ -1,12 +1,12 @@
-# Auditd Parser — JavaFX UI and event processing
+# Auditd Parser — integrated Java 21 application
 
-JavaFX UI and Member 3's event reconstruction, classification and in-memory storage
-for the five-person Linux Auditd Log Analyzer project. The application starts with
-synthetic audit data. Its limited raw-log preview reader now feeds the real
-`EventAssembler` and `EventClassifier`; successful imports populate `EventRepository`.
+JavaFX UI with Member 2's raw-log parser, Member 3's event reconstruction,
+classification and in-memory storage, and Member 5's domain search/statistics.
+The application starts with synthetic audit data. Open and demo use the same
+production parser and assembler; successful imports populate `EventRepository`.
 
-See [Section 1.5 implementation and acceptance mapping](docs/EVENT_PROCESSING.md)
-and [the verification record](docs/EVENT_PROCESSING_VERIFICATION.md).
+See [the current integration contract](docs/INTEGRATION.md),
+[parser documentation](docs/PARSER.md), and [local merge/test log](docs/MERGE_LOG.md).
 
 The interface uses your five colors, square geometry, thin dividers, an event stream,
 an adjacent inspector, and dedicated Statistics and Diagnostics screens. It is a
@@ -26,7 +26,7 @@ native JavaFX desktop application with FXML and CSS.
    mvn -version
    ```
 
-   Maven must report Java **25 or newer**. It uses `JAVA_HOME` when that variable is
+   Maven must report Java **21**. It uses `JAVA_HOME` when that variable is
    set; `java -version` alone does not establish which JDK Maven uses.
 3. Build/test and launch:
 
@@ -38,10 +38,11 @@ native JavaFX desktop application with FXML and CSS.
 You can also double-click `run.cmd`. The first run needs internet to download Maven
 dependencies. After dependencies are cached, `mvn -o javafx:run` runs offline.
 
-The project targets Java 25, the current LTS, and retains its pinned
-**JavaFX 21.0.6** and **ControlsFX 11.2.2** dependencies. This runtime upgrade
-does not change the UI dependency baseline. ControlsFX is a library, not a
-standalone program to install or put on PATH; Maven downloads it automatically.
+The project targets **Java 21** with pinned **JavaFX 21.0.6** and
+**ControlsFX 11.2.2** dependencies supplied by Maven. A separate JavaFX SDK or
+JDK Full distribution is not required. ControlsFX is a library, not a standalone
+program to install or put on PATH. The included `mvnw.cmd`/`mvnw` scripts can
+download Maven 3.9.9 when Maven is not installed.
 
 To see dependency versions:
 
@@ -59,16 +60,16 @@ mvn javafx:run '-Dauditlens.args=--empty'
 JAR, **not** a self-contained Windows application. Use the Maven launcher; the JAR
 does not bundle the JDK, JavaFX or native libraries.
 
-The archive includes an initialized local Git repository and an initial commit.
-Run `git log --oneline` after extraction to inspect it. No remote is configured.
+Git history preserves the members' original commits and local integration merges.
+See `docs/MERGE_LOG.md` for the recovery tag, conflict resolutions and validation.
 
 ## Run with VS Code
 
 1. Open this project folder (the folder containing `pom.xml`) in VS Code.
 2. Install the recommended **Extension Pack for Java** and let Maven project
-   import finish. Use **Java: Configure Java Runtime** to select JDK 25 for this
+   import finish. Use **Java: Configure Java Runtime** to select JDK 21 for this
    project if VS Code selects another JDK. The Java language server may require
-   a newer tooling JDK; that is separate from the application's JDK 25 runtime.
+   a newer tooling JDK; that is separate from the application's JDK 21 runtime.
 3. In **Run and Debug**, select **Run Auditd Parser** and click the green Run
    button. **F5** runs with debugging; **Ctrl+F5** runs without debugging.
    Alternatively, open `src/main/java/com/auditlens/app/Launcher.java` and click
@@ -102,7 +103,7 @@ See [VS Code's Java run/debug documentation](https://code.visualstudio.com/docs/
 
 Open, demo and clear actions are disabled during loading. The application never
 executes commands found in a log. Original records are read-only in the UI; a
-preview category or outcome is not a security verdict.
+category or outcome is not a security verdict.
 
 ### Keyboard shortcuts
 
@@ -119,12 +120,12 @@ The minimum window is 1100 × 720; the initial window is 1440 × 900. Drag the d
 between the table and inspector to give either more room. Table columns can be
 resized and sorted. Font fallback differs by operating system.
 
-## Preview data and parser boundary
+## Input format and parser boundary
 
-`demo/PreviewAnalysisGateway` retains a replaceable preview reader and the existing
-search/statistics adapter. It delegates grouping and classification to Member 3's
-`service` classes. The final Member 2 parser and Member 5 services can replace those
-remaining preview operations without rewriting the event-processing module or UI.
+`integration/IntegratedAnalysisGateway` connects `AuditdLogParser`, `EventAssembler`,
+`EventClassifier`, and `SessionQueries` (domain search/statistics). The old
+`demo/PreviewAnalysisGateway` is retained for comparison tests and is not selected
+at startup. Domain services have no JavaFX dependency.
 
 It reads UTF-8 **raw Auditd text**, optionally prefixed by `node=...`, for example:
 
@@ -133,19 +134,21 @@ node=log-src-linux type=SYSCALL msg=audit(1792483200.125:420): success=yes uid=1
 node=log-src-linux type=EXECVE msg=audit(1792483200.125:420): argc=3 a0="bash" a1="-c" a2="id"
 ```
 
-Preview support includes composite `(node, timestamp, serial)` grouping, basic quoted
+Support includes composite `(node, timestamp, serial)` grouping, quoted/escaped
 fields, a common single-quoted authentication `msg` envelope, multiple PATH records,
 five coarse categories and explicit success/failure/unknown results. Raw text is
 always retained for accepted records. Classification precedence follows the plan:
 execution → authentication → system → filesystem → other.
 
-Limits: 64 MiB or 200,000 lines per preview import. This provider does not support
+GUI limits: 64 MiB or 200,000 lines per import. The standalone parser CLI does not
+impose these GUI limits. The importer does not support
 arbitrary syslog/journal prefixes, the complete Auditd escaping/grammar, hex decoding,
 chunked EXECVE reconstruction, syscall architecture/name resolution, UID-to-account
 resolution, every result-field convention, or completeness detection. Some values
 can only be inspected in raw records. Basic flattened fields can lose repeated keys;
-repeated result fields are omitted rather than trusted, and nested fields are read
-only from the supported authentication `msg` envelope. Raw records remain authoritative.
+repeated result fields are omitted rather than trusted. Outcome fields are accepted
+only from supported record-specific scopes; only authentication can supply a nested
+result. General nested convenience fields are retained. Raw records remain authoritative.
 The display command is best effort and may not
 reproduce original shell quoting. Some filesystem events can be incomplete executions.
 If a merged input has no trustworthy node identity, identical timestamp/serial values
@@ -204,10 +207,13 @@ src/main/java/com/auditlens/
   app/          Entry point and dependency wiring
   api/          Immutable presentation DTOs and AnalysisGateway contract
   model/        Immutable records, event identity, enums and five event subclasses
-  service/      EventAssembler and EventClassifier (no JavaFX dependencies)
+  parser/       LogParser, AuditdLogParser, ParseResult and standalone CLI
+  util/         Field and precise timestamp parsing
+  service/      Assembly, classification, search and statistics (JavaFX-free)
+  integration/  IntegratedAnalysisGateway and SessionQueries
   repository/   EventRepository and snapshot-based InMemoryEventRepository
   controller/   MainController and EventDetailController
-  demo/         Preview reader/search/statistics adapter using the event services
+  demo/         Legacy preview adapter retained for comparison tests
   view/         Shared presentation components
 src/main/resources/com/auditlens/
   view/         main.fxml, event-details.fxml
@@ -225,10 +231,10 @@ open controller packages to `javafx.fxml` and update the launcher configuration.
 
 ## Integrate with your teammates
 
-See [docs/INTEGRATION.md](docs/INTEGRATION.md). Implement `AnalysisGateway`, map the
-parser output into `model.AuditRecord`, assemble domain events, and return an
-`ImportSession`. Its presentation rows are derived once through `EventRowMapper`.
-Change the gateway injection in `AuditLensApp` when the remaining backend is ready.
+See [docs/INTEGRATION.md](docs/INTEGRATION.md). `AuditLensApp` selects the integrated
+gateway. Parsing returns domain records, assembly creates events, and ImportSession
+derives presentation rows once through `EventRowMapper`. Search/statistics use
+the session's domain events through Member 5's services.
 The controller owns the active repository and commits completed imports on the UI
 thread. Existing `api` keys/enums remain presentation values mapped from `model`.
 
@@ -236,7 +242,7 @@ thread. Existing `api` keys/enums remain presentation values mapped from `model`
 
 ```powershell
 mvn test
-mvn -Pui-tests test
+mvn clean verify -Pui-tests
 ```
 
 The second command opts into a real JavaFX toolkit test with a headless Monocle
@@ -249,8 +255,8 @@ The completed build/test record is in [docs/VERIFICATION.md](docs/VERIFICATION.m
 
 ## Troubleshooting
 
-- **`release version 25 not supported`:** Maven is using an older JDK. Correct
-  `JAVA_HOME` to your JDK 25 root (not its `bin` directory), reopen your
+- **Java version check / `release version 21 not supported`:** Correct
+  `JAVA_HOME` to your JDK 21 root (not its `bin` directory), reopen your
   terminal and check `mvn -version`.
 - **Class-file version / `javafx.base` cannot be read:** remove manual JavaFX SDK
   VM options from this project's run configuration. Launch using Maven and the
@@ -263,8 +269,8 @@ The completed build/test record is in [docs/VERIFICATION.md](docs/VERIFICATION.m
 - **Dependency downloads fail:** first-run Maven access is needed. Configure your
   normal Maven proxy if your network requires one. No proxy, credentials or
   machine-specific settings are included in the project.
-- **Input appears only in Diagnostics:** use the supported raw Auditd format or
-  connect the group's full parser. The prototype is transparent about its limits.
+- **Input appears only in Diagnostics:** use the raw Auditd format described in
+  `docs/PARSER.md`; syslog/journal wrappers and interpreted output are unsupported.
 
 Sources: [JavaFX with Maven](https://openjfx.io/openjfx-docs/) and
 [ControlsFX 11.2.2 API](https://controlsfx.github.io/javadoc/11.2.2/index.html).

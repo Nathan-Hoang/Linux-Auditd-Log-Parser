@@ -1,6 +1,7 @@
 package com.auditlens.demo;
 
 import com.auditlens.api.*;
+import com.auditlens.integration.SessionQueries;
 import com.auditlens.model.AuditRecord;
 import com.auditlens.model.EventKey;
 import com.auditlens.service.EventAssembler;
@@ -108,15 +109,8 @@ public final class PreviewAnalysisGateway implements AnalysisGateway {
         return result;
     }
 
-    @Override public List<EventRow> search(List<EventRow> events, EventFilter filter) {
-        String needle = filter.text().toLowerCase(Locale.ROOT);
-        return events.stream().filter(e -> filter.category() == null || e.category() == filter.category())
-            .filter(e -> filter.outcome() == null || e.outcome() == filter.outcome())
-            .filter(e -> needle.isEmpty() || searchableText(e).contains(needle)).toList();
+    @Override public List<EventRow> search(ImportSession session, EventFilter filter) {
+        return new SessionQueries().search(session, filter);
     }
-    private String searchableText(EventRow e) {
-        return (e.key().display() + " " + e.user() + " " + e.process() + " " + e.summary() +
-            " " + e.fields() + " " + e.rawText()).toLowerCase(Locale.ROOT);
-    }
-    @Override public SessionStatistics statistics(ImportSession session) { return SessionStatistics.from(session); }
+    @Override public SessionStatistics statistics(ImportSession session) { return new SessionQueries().statistics(session); }
 }

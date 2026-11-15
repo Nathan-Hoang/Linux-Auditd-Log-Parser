@@ -5,7 +5,7 @@ import com.auditlens.api.AnalysisGateway;
 import com.auditlens.api.EventFilter;
 import com.auditlens.api.ImportSession;
 import com.auditlens.api.SessionStatistics;
-import com.auditlens.demo.PreviewAnalysisGateway;
+import com.auditlens.integration.IntegratedAnalysisGateway;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -49,7 +49,7 @@ class UiSmokeTest {
                 var loader = new FXMLLoader(getClass().getResource("/com/auditlens/view/main.fxml"));
                 scene = new Scene(loader.load(), 1440, 900);
                 scene.getStylesheets().add(getClass().getResource("/com/auditlens/theme/auditlens.css").toExternalForm());
-                controller = loader.getController(); controller.configure(new PreviewAnalysisGateway());
+                controller = loader.getController(); controller.configure(new IntegratedAnalysisGateway());
                 stage = new Stage(); stage.setScene(scene); stage.show(); controller.installShortcuts(scene);
                 controller.loadDemo(); return null;
             });
@@ -154,7 +154,7 @@ class UiSmokeTest {
                 assertSame(beforeFailure, controller.currentSession());
                 assertEquals(beforeFailure.domainEvents(), controller.currentEvents());
                 assertFalse(button("openButton").isDisabled());
-                controller.configure(new PreviewAnalysisGateway());
+                controller.configure(new IntegratedAnalysisGateway());
                 controller.loadPath(Path.of("samples/empty.log")); return null;
             });
             awaitImport();
@@ -167,6 +167,22 @@ class UiSmokeTest {
             fx(() -> {
                 assertTrue(controller.currentEvents().isEmpty());
                 assertEquals(2, controller.currentSession().issues().size()); return null;
+            });
+            // M3: the real parser -> assembler -> domain services -> TableView path.
+            fx(() -> { controller.loadPath(Path.of("src/test/resources/reference/reference-small.log")); return null; });
+            awaitImport();
+            fx(() -> {
+                assertEquals(3, table().getItems().size());
+                assertEquals(10, controller.currentSession().validRecords());
+                assertEquals(controller.currentSession().domainEvents(), controller.currentEvents());
+                assertEquals("3", label("eventsMetric").getText());
+                ((ComboBox<?>) scene.lookup("#outcomeFilter")).getSelectionModel().select(2);
+                controller.applyFilters();
+                assertEquals(1, table().getItems().size());
+                assertEquals("3", label("eventsMetric").getText());
+                controller.resetFilters();
+                assertEquals(3, table().getItems().size());
+                return null;
             });
             // Exercise the shipped >2 MiB fixture through the asynchronous UI boundary.
             {
@@ -209,7 +225,7 @@ class UiSmokeTest {
 
     private static final class HeldGateway implements AnalysisGateway {
         final CountDownLatch prepared = new CountDownLatch(1), release = new CountDownLatch(1);
-        final PreviewAnalysisGateway delegate = new PreviewAnalysisGateway();
+        final IntegratedAnalysisGateway delegate = new IntegratedAnalysisGateway();
         final boolean fail;
         HeldGateway(boolean fail) { this.fail = fail; }
         @Override public ImportSession demo(Consumer<Progress> progress) throws Exception {
@@ -223,7 +239,7 @@ class UiSmokeTest {
         @Override public ImportSession load(Path path, Consumer<Progress> progress) throws Exception {
             return delegate.load(path, progress);
         }
-        @Override public List<EventRow> search(List<EventRow> events, EventFilter filter) { return delegate.search(events, filter); }
+        @Override public List<EventRow> search(ImportSession session, EventFilter filter) { return delegate.search(session, filter); }
         @Override public SessionStatistics statistics(ImportSession session) { return delegate.statistics(session); }
         @Override public String modeLabel() { return "Controlled import test"; }
     }

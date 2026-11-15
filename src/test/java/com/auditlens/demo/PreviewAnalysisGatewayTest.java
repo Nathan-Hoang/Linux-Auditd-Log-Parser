@@ -65,12 +65,12 @@ class PreviewAnalysisGatewayTest {
 
     @Test void searchCombinesKeywordCategoryAndOutcomeWithoutChangingDataset() throws Exception {
         var session = gateway.demo(p -> { });
-        var result = gateway.search(session.events(), new EventFilter("  SHADOW  ", EventCategory.EXECUTION, EventOutcome.FAILURE));
+        var result = gateway.search(session, new EventFilter("  SHADOW  ", EventCategory.EXECUTION, EventOutcome.FAILURE));
         assertEquals(1, result.size()); assertEquals(429L, result.getFirst().key().serial());
         assertEquals(32, session.events().size());
-        assertEquals(4, gateway.search(session.events(), new EventFilter("", null, EventOutcome.UNKNOWN)).size());
-        assertEquals(32, gateway.search(session.events(), new EventFilter("", null, null)).size());
-        assertTrue(gateway.search(session.events(), new EventFilter("no-such-event", null, null)).isEmpty());
+        assertEquals(4, gateway.search(session, new EventFilter("", null, EventOutcome.UNKNOWN)).size());
+        assertEquals(32, gateway.search(session, new EventFilter("", null, null)).size());
+        assertTrue(gateway.search(session, new EventFilter("no-such-event", null, null)).isEmpty());
     }
 
     @Test void preservesMultiplePathsUnknownTypesAndRawHexWithoutGuessing() throws Exception {

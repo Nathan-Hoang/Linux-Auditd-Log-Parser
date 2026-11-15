@@ -6,11 +6,11 @@
     <artifactId>auditlens-ui</artifactId>
     <version>1.0.0</version>
     <name>Auditd Parser</name>
-    <description>Standalone JavaFX workspace for the Auditd Log Analyzer group project.</description>
+    <description>Integrated Auditd parser, event processing and search/statistics JavaFX application.</description>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>25</maven.compiler.release>
-        <!-- Keep the existing UI dependency baseline while targeting JDK 25. -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- Team runtime baseline: Java 21 with Maven-managed JavaFX 21. -->
         <javafx.version>21.0.6</javafx.version>
         <controlsfx.version>11.2.2</controlsfx.version>
         <junit.version>5.11.4</junit.version>
@@ -24,6 +24,15 @@
     </dependencies>
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-enforcer-plugin</artifactId><version>3.5.0</version>
+                <executions><execution><id>team-toolchain</id><goals><goal>enforce</goal></goals>
+                    <configuration><rules>
+                        <requireJavaVersion><version>[21,22)</version><message>Use JDK 21 and check JAVA_HOME (mvn -version). JavaFX is supplied by Maven.</message></requireJavaVersion>
+                        <requireMavenVersion><version>[3.8.5,)</version></requireMavenVersion>
+                    </rules></configuration>
+                </execution></executions>
+            </plugin>
             <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
             <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration><useModulePath>false</useModulePath></configuration></plugin>
             <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version><configuration><archive><manifest><mainClass>com.auditlens.app.Launcher</mainClass></manifest></archive></configuration></plugin>
@@ -36,7 +45,11 @@
             <dependencies>
                 <dependency><groupId>org.testfx</groupId><artifactId>openjfx-monocle</artifactId><version>21.0.2</version><scope>test</scope></dependency>
             </dependencies>
-            <build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration><systemPropertyVariables>
+            <build><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration>
+                <!-- Keep Liberica's built-in FX modules out of this classpath-only
+                     Monocle fork so Glass and Monocle use the same class loader. -->
+                <argLine>--limit-modules java.se,jdk.unsupported</argLine>
+                <systemPropertyVariables>
                 <auditlens.uiTests>true</auditlens.uiTests>
                 <glass.platform>Monocle</glass.platform><monocle.platform>Headless</monocle.platform>
                 <headless.geometry>1920x1080-32</headless.geometry>

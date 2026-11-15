@@ -3,7 +3,7 @@ package com.auditlens.integration;
 import com.auditlens.api.AnalysisGateway;
 import com.auditlens.api.EventCategory;
 import com.auditlens.api.ImportSession;
-import com.auditlens.demo.PreviewAnalysisGateway;
+
 import com.auditlens.model.AuditEvent;
 import com.auditlens.model.EventFilter;
 import com.auditlens.model.EventOutcome;
@@ -22,16 +22,16 @@ import static org.junit.jupiter.api.Assertions.*;
  * Member 5 end-to-end checks: reference log → reader → EventAssembler/EventClassifier
  * → SearchService/StatisticsService (AT-01, AT-06, AT-08, AT-10).
  *
- * <p>{@link #gateway()} is the single swap point. It currently uses the preview
- * reader; once Member 2's parser is merged, {@code ParserPipelineIntegrationTest}
- * repeats the same reference checks through {@code AuditdLogParser}.
+ * <p>{@link #gateway()} is the single swap point. It uses the production
+ * parser; {@code ParserPipelineIntegrationTest}
+ * also checks the complete pipeline through {@code AuditdLogParser}.
  */
 class SearchStatisticsIntegrationTest {
     private final SearchService search = new SearchService();
     private final StatisticsService statistics = new StatisticsService();
     private final SessionQueries queries = new SessionQueries(search, statistics);
 
-    static AnalysisGateway gateway() { return new PreviewAnalysisGateway(); }
+    static AnalysisGateway gateway() { return new IntegratedAnalysisGateway(); }
 
     static ImportSession load(ReferenceDataset dataset) throws Exception {
         return gateway().load(dataset.path, progress -> { });

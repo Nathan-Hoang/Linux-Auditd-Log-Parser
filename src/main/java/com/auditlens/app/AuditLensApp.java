@@ -1,7 +1,7 @@
 package com.auditlens.app;
 
 import com.auditlens.controller.MainController;
-import com.auditlens.demo.PreviewAnalysisGateway;
+import com.auditlens.integration.IntegratedAnalysisGateway;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -13,8 +13,7 @@ public final class AuditLensApp extends Application {
         var loader = new FXMLLoader(AuditLensApp.class.getResource("/com/auditlens/view/main.fxml"));
         var root = loader.<javafx.scene.Parent>load();
         controller = loader.getController();
-        // Replace this one injection with the team's AnalysisGateway adapter.
-        controller.configure(new PreviewAnalysisGateway());
+        controller.configure(new IntegratedAnalysisGateway());
         var scene = new Scene(root, 1440, 900);
         scene.getStylesheets().add(AuditLensApp.class.getResource("/com/auditlens/theme/auditlens.css").toExternalForm());
         stage.setTitle("Auditd Parser");

@@ -15,7 +15,7 @@ public interface AnalysisGateway {
     record Progress(double fraction, String message) { }
     ImportSession load(Path path, Consumer<Progress> progress) throws Exception;
     ImportSession demo(Consumer<Progress> progress) throws Exception;
-    List<EventRow> search(List<EventRow> events, EventFilter filter);
+    List<EventRow> search(ImportSession session, EventFilter filter);
     SessionStatistics statistics(ImportSession session);
     String modeLabel();
 }
