@@ -2,6 +2,9 @@ package com.auditlens.controller;
 
 import com.auditlens.api.*;
 import com.auditlens.view.ViewComponents;
+import com.auditlens.model.AuditEvent;
+import com.auditlens.repository.EventRepository;
+import com.auditlens.repository.InMemoryEventRepository;
 import javafx.animation.PauseTransition;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
@@ -58,6 +61,7 @@ public final class MainController implements AutoCloseable {
     });
     private final PauseTransition searchDelay = new PauseTransition(Duration.millis(160));
     private AnalysisGateway gateway;
+    private final EventRepository repository = new InMemoryEventRepository();
     private ImportSession session;
     private Task<ImportSession> activeTask;
     private boolean busy, resetting;
@@ -200,8 +204,8 @@ public final class MainController implements AutoCloseable {
         statusBar.textProperty().bind(task.messageProperty());
         statusBar.progressProperty().bind(task.progressProperty());
         task.setOnSucceeded(e -> {
-            finishTask();
             commit(task.getValue());
+            finishTask();
             statusBar.setText("Loaded " + session.name() + " · " + n(session.validRecords()) + " records → " +
                 n(session.events().size()) + " events · " + n(session.issues().size()) + " parsing issues");
         });
@@ -224,7 +228,12 @@ public final class MainController implements AutoCloseable {
         statusBar.setProgress(0); activeTask = null; busy = false; updateActions();
     }
     private void commit(ImportSession next) {
-        closeDetails(); session = java.util.Objects.requireNonNull(next);
+        java.util.Objects.requireNonNull(next);
+        // Only the UI thread commits a completed, already validated import.
+        // Keep Open/Clear disabled until repository, session and views all agree.
+        repository.clear();
+        repository.addAll(next.domainEvents());
+        closeDetails(); session = next;
         issues.setAll(session.issues()); issueRaw.clear();
         sourceName.setText(session.name());
         sourceName.setTooltip(new Tooltip(session.source()));
@@ -235,7 +244,7 @@ public final class MainController implements AutoCloseable {
 
     @FXML public void clearWorkspace() {
         if (busy) return;
-        closeDetails(); session = null; issues.clear(); issueRaw.clear();
+        closeDetails(); repository.clear(); session = null; issues.clear(); issueRaw.clear();
         resetFilters(); refreshStatistics(); inspect(null);
         sourceBadge.setText("EMPTY"); sourceName.setText("No log loaded"); sourceName.setTooltip(null);
         sourceHint.setText("Open a log or explore the demo dataset");
@@ -363,6 +372,7 @@ public final class MainController implements AutoCloseable {
     private String n(int number) { return numbers.format(number); }
     public boolean isBusy() { return busy; }
     public ImportSession currentSession() { return session; }
+    public List<AuditEvent> currentEvents() { return repository.findAll(); }
     @Override public void close() {
         searchDelay.stop(); if (activeTask != null) activeTask.cancel(true); worker.shutdownNow(); closeDetails();
     }

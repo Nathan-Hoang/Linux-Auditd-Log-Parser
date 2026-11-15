@@ -60,7 +60,7 @@ class PreviewAnalysisGatewayTest {
         assertEquals(3, execution.records().size());
         assertEquals(List.of(1, 3, 5), execution.records().stream().map(RecordRow::lineNumber).toList());
         assertEquals("host-a", execution.key().node());
-        assertEquals("id", execution.fields().get("Command (preview)"));
+        assertEquals("id", execution.fields().get("Command"));
     }
 
     @Test void searchCombinesKeywordCategoryAndOutcomeWithoutChangingDataset() throws Exception {

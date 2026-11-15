@@ -4,7 +4,7 @@ The automated tests run the actual JavaFX scene graph with a headless display.
 Complete the native Windows checks below after extraction. They are not claimed
 as already tested on your computer.
 
-- [ ] `mvn -version` reports the intended Liberica JDK 21 and Maven 3.9.9.
+- [ ] `mvn -version` reports JDK 25 or newer and Maven 3.9.9.
 - [ ] `mvn clean test` passes; `mvn javafx:run` opens the desktop window.
 - [ ] Demo source is explicitly labeled; counts are 32 events, 81 valid records,
       12 executions, 8 authentication-related events and 3 parsing issues.

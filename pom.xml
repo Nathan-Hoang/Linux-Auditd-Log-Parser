@@ -9,8 +9,8 @@
     <description>Standalone JavaFX workspace for the Auditd Log Analyzer group project.</description>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>21</maven.compiler.release>
-        <!-- JavaFX 24 requires JDK 22+. Stay compatible with the user's JDK 21. -->
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- Keep the existing UI dependency baseline while targeting JDK 25. -->
         <javafx.version>21.0.6</javafx.version>
         <controlsfx.version>11.2.2</controlsfx.version>
         <junit.version>5.11.4</junit.version>
