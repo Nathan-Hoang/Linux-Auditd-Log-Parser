@@ -1,0 +1,17 @@
+node=lab type=SYSCALL msg=audit(1792486800.000:201): arch=c000003e syscall=59 success=no exit=-13 pid=4000 uid=1001 auid=1001 comm="cat" exe="/usr/bin/cat"
+node=lab type=EXECVE msg=audit(1792486800.000:201): argc=2 a0="cat" a1="/etc/shadow"
+
+node=lab type=USER_LOGIN msg=audit(1792486801.000:202): pid=4001 uid=0 auid=1001 msg='op=login acct="carol" exe="/usr/sbin/sshd" addr=10.0.0.9 terminal=ssh res=success'
+node=lab type=USER_ACCT msg=audit(1792486802.000:203): pid=4002 uid=0 auid=1001 msg='op=PAM:accounting acct="dave" exe="/usr/sbin/sshd" addr=10.0.0.10 terminal=ssh'
+node=lab type=SERVICE_START msg=audit(1792486803.000:204): pid=1 uid=0 unit=nginx comm="systemd" exe="/usr/lib/systemd/systemd" res=failed
+audit log rotated at 03:00
+node=lab type=SYSCALL msg=audit(1792486804.000:205): arch=c000003e syscall=263 success=yes exit=0 pid=4004 uid=1001 auid=1001 exe="/usr/bin/rm"
+node=lab type=PATH msg=audit(1792486804.000:205): item=0 name="/tmp/a.txt" nametype=DELETE
+node=lab type=PATH msg=audit(1792486804.000:205): item=1 name="/tmp" nametype=PARENT
+node=lab type=CONFIG_CHANGE msg=audit(1792486805.000:206): auid=1001 ses=4 op=add_rule key="watch-etc" list=4 res=1
+node=lab type=QUANTUM_AUDIT msg=audit(1792486806.000:207): note="future record type"
+type=SYSCALL msg=audit(1792486807:abc): success=yes
+node=lab type=USER_AUTH msg=audit(1792486808.000:208): pid=4003 uid=0 msg='op=PAM:authentication acct="erin" res=success'
+
+node=lab type=USER_LOGIN msg=audit(1792486808.000:208): pid=4003 uid=0 msg='op=login acct="erin" res=failed'
+node=other type=SYSCALL msg=audit(1792486800.000:201): arch=c000003e syscall=0 success=yes exit=0 pid=5000 uid=0 auid=0 exe="/usr/bin/true"

@@ -1,0 +1,10 @@
+node=lab type=SYSCALL msg=audit(1792483200.100:101): arch=c000003e syscall=59 success=yes exit=0 pid=3001 ppid=3000 uid=1000 auid=1000 comm="id" exe="/usr/bin/id"
+node=lab type=EXECVE msg=audit(1792483200.100:101): argc=1 a0="id"
+node=lab type=USER_AUTH msg=audit(1792483201.200:102): pid=3002 uid=0 auid=4294967295 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" addr=10.0.0.5 terminal=ssh res=failed'
+node=lab type=CWD msg=audit(1792483200.100:101): cwd="/home/bob"
+node=lab type=SYSCALL msg=audit(1792483202.300:103): arch=c000003e syscall=257 success=yes exit=3 pid=3003 ppid=3000 uid=1000 auid=1000 exe="/usr/bin/vim"
+node=lab type=PATH msg=audit(1792483200.100:101): item=0 name="/usr/bin/id" nametype=NORMAL
+node=lab type=CWD msg=audit(1792483202.300:103): cwd="/home/bob"
+node=lab type=PATH msg=audit(1792483202.300:103): item=0 name="/home/bob/report.txt" nametype=NORMAL
+node=lab type=PATH msg=audit(1792483202.300:103): item=1 name="/home/bob/report.txt~" nametype=CREATE
+node=lab type=PROCTITLE msg=audit(1792483202.300:103): proctitle=76696D007265706F72742E747874
