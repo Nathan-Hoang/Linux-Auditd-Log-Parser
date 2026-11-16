@@ -24,19 +24,8 @@ class ParserPipelineIntegrationTest {
     @TempDir Path temporary;
 
     @Test void repeatedAndUnsupportedNestedResultsRemainUnknownThroughTheRealPipeline() throws Exception {
-        var input = temporary.resolve("outcome-scopes.audit");
-        var lines = List.of(
-            "type=USER_AUTH msg=audit(1792483200.125:9001): acct=alice res=success res=failed",
-            "type=SYSCALL msg=audit(1792483201.125:9002): uid=1000 msg='success=yes'",
-            "type=SYSCALL msg=audit(1792483202.125:9003): success=yes success=no",
-            "type=USER_AUTH msg=audit(1792483203.125:9004): res=success msg='res=failed'",
-            "type=USER_AUTH msg=audit(1792483204.125:9005): msg='res=success res=failed'",
-            "type=USER_AUTH msg=audit(1792483205.125:9006): msg='res=success' msg='res=failed'",
-            "type=SERVICE_START msg=audit(1792483206.125:9007): msg='res=success'",
-            "type=USER_AUTH msg=audit(1792483207.125:9008): msg='op=PAM:authentication acct=alice res=failed'",
-            "type=SYSCALL msg=audit(1792483208.125:9009): success=yes",
-            "type=SERVICE_START msg=audit(1792483209.125:9010): res=success");
-        Files.write(input, lines);
+        var input = Path.of("samples/outcome-regression.log");
+        var lines = Files.readAllLines(input);
         var session = gateway.load(input, p -> { });
         assertEquals(10, session.validRecords());
         assertTrue(session.issues().isEmpty());

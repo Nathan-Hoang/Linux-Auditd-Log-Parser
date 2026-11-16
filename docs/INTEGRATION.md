@@ -7,7 +7,28 @@ and repository, Member 5's search/statistics, and the existing JavaFX UI.
 Current runtime: Java 21, JavaFX 21.0.6 and ControlsFX 11.2.2.
 See [MERGE_LOG.md](MERGE_LOG.md) for integration decisions and validation.
 
+The shared domain contracts use `com.auditlens.model`, parsing uses
+`com.auditlens.parser`, application services use `com.auditlens.service`, and
+storage interfaces/implementations use `com.auditlens.repository`. The model is
+plain Java and must remain independent of JavaFX. Map `EventType` to the UI's
+`EventCategory` at the gateway.
+
 ## Wiring
+
+Member 1's explicit-key event constructors and immutable typed fields are now
+integrated alongside the established constructor API used by the classifier.
+Typed constructor inputs produce the same immutable details used by search and
+EventRowMapper; details do not maintain a separate mutable model. Empty optional
+strings use the existing blank/Unknown presentation convention, and UID displays
+use `uid:`. EventKey now implements Comparable with timestamp/serial/node order.
+AuditRecord/ParseError/ParseResult retain record accessors and conventional getters;
+EventFilter retains Optional accessors, and statistics calculation stays in the
+service (AuditStatistics.empty() supplies zero counts). MockEventFactory supplies
+domain objects for tests; it is not a raw-log generator or the production demo reader.
+
+The original member commits remain in main history; no alternative model hierarchy
+or active repository was introduced. See DomainModelIntegrationTest for the
+Member 1 -> domain queries -> presentation regression checks.
 
 1. `AuditLensApp` configures `IntegratedAnalysisGateway`.
 2. The gateway holds `LogParser`, `EventAssembler` and `SessionQueries`. Its default

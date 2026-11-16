@@ -8,6 +8,8 @@ production parser and assembler; successful imports populate `EventRepository`.
 See [the current integration contract](docs/INTEGRATION.md),
 [parser documentation](docs/PARSER.md), and [local merge/test log](docs/MERGE_LOG.md).
 
+For a step-by-step check with expected results, follow [the self-test flow](docs/SELF_TEST.md).
+
 The interface uses your five colors, square geometry, thin dividers, an event stream,
 an adjacent inspector, and dedicated Statistics and Diagnostics screens. It is a
 native JavaFX desktop application with FXML and CSS.

@@ -4,7 +4,7 @@ The automated tests run the actual JavaFX scene graph with a headless display.
 Complete the native Windows checks below after extraction. They are not claimed
 as already tested on your computer.
 
-- [ ] `mvn -version` reports JDK 25 or newer and Maven 3.9.9.
+- [ ] `mvn -version` or `.\mvnw.cmd -version` reports JDK 21 and Maven 3.9.9.
 - [ ] `mvn clean test` passes; `mvn javafx:run` opens the desktop window.
 - [ ] Demo source is explicitly labeled; counts are 32 events, 81 valid records,
       12 executions, 8 authentication-related events and 3 parsing issues.
@@ -28,4 +28,7 @@ as already tested on your computer.
 
 Representative-size follow-up: use a synthetic ~10,000-line raw log, record import
 duration and memory on your laptop, and confirm the window remains responsive.
-The preview provider's documented input limits still apply.
+The production gateway's documented input limits still apply.
+
+See [SELF_TEST.md](SELF_TEST.md) for a repeatable full flow, fixture counts,
+outcome-regression checks and deliberate import-failure instructions.

@@ -1,6 +1,7 @@
 package com.auditlens.model;
 
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -25,6 +26,32 @@ public abstract class AuditEvent {
         this.executable = Objects.requireNonNullElse(executable, "");
         this.details = Map.copyOf(details);
     }
+
+    /** Member 1's explicit-key contract; retain the existing immutable event boundary. */
+    protected AuditEvent(EventKey key, List<AuditRecord> records, EventOutcome outcome) {
+        this(checkedRecords(key, records), outcome, "", "", modelDetails(records));
+    }
+
+    protected static List<AuditRecord> checkedRecords(EventKey key, List<AuditRecord> records) {
+        Objects.requireNonNull(key, "key");
+        var copy = List.copyOf(records);
+        if (copy.isEmpty() || copy.stream().anyMatch(r -> !key.equals(r.key())))
+            throw new IllegalArgumentException("An event needs records with its explicit key");
+        return copy;
+    }
+
+    /** Derive display/search details from typed constructor inputs, never from arbitrary raw fields. */
+    protected static Map<String, String> modelDetails(List<AuditRecord> records, String... pairs) {
+        var result = new LinkedHashMap<String, String>();
+        result.put("Record types", records.stream().map(AuditRecord::recordType).distinct()
+            .collect(java.util.stream.Collectors.joining(" · ")));
+        for (int i = 0; i < pairs.length; i += 2) {
+            if (pairs[i + 1] != null && !pairs[i + 1].isBlank()) result.put(pairs[i], pairs[i + 1]);
+        }
+        return result;
+    }
+
+    protected static String uidUser(String uid) { return uid == null || uid.isBlank() ? "" : "uid:" + uid; }
 
     public final EventKey getKey() { return key; }
     public final List<AuditRecord> getRecords() { return records; }
