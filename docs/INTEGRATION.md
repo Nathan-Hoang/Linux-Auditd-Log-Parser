@@ -5,6 +5,12 @@ presentation DTOs. Keep the team's actual model, repository and services in thei
 agreed packages; adapt them at the gateway rather than duplicating their inheritance
 hierarchy in the UI.
 
+The shared domain contracts use `com.auditlens.model`, parsing uses
+`com.auditlens.parser`, application services use `com.auditlens.service`, and
+storage interfaces/implementations use `com.auditlens.repository`. The model is
+plain Java and must remain independent of JavaFX. Map `EventType` to the UI's
+`EventCategory` at the gateway.
+
 ## Wiring
 
 1. Implement `com.auditlens.api.AnalysisGateway` in a new team integration package.
