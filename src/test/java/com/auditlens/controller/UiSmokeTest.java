@@ -200,6 +200,21 @@ class UiSmokeTest {
                     assertEquals(controller.currentSession().domainEvents(), controller.currentEvents());
                     assertEquals("768", label("diagnosticsMetric").getText());
                     assertEquals("20,736 valid records", label("recordsMetric").getText());
+                    table().applyCss(); table().layout();
+                    var scrollbar = (ScrollBar) table().lookup(".scroll-bar:vertical");
+                    assertTrue(scrollbar.isVisible());
+                    assertTrue(scrollbar.getWidth() >= 18, "Scrollbar remains easy to grab");
+                    assertTrue(scrollbar.lookup(".thumb").getBoundsInParent().getHeight() >= 24,
+                        "Large datasets retain a visible scrollbar handle");
+                    scrollbar.setValue(scrollbar.getMax()); table().layout();
+                    assertTrue(table().lookupAll(".table-row-cell").stream()
+                        .anyMatch(node -> node instanceof TableRow<?> row && !row.isEmpty() && row.getIndex() == 8_191),
+                        "Dragging the scrollbar to its end reaches the final event");
+                    scrollbar.setValue(scrollbar.getMin()); table().layout();
+                    assertTrue(table().lookupAll(".table-row-cell").stream()
+                        .anyMatch(node -> node instanceof TableRow<?> row && !row.isEmpty() && row.getIndex() == 0),
+                        "Scrollbar can return to the first event");
+                    snapshot("event-scrollbar-large.png");
                     return null;
                 });
                 System.out.printf("Large fixture UI import: 20,736 records / 8,192 events in %.3f s%n", (System.nanoTime() - begin) / 1e9);

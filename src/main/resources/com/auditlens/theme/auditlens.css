@@ -127,6 +127,38 @@
 .scroll-bar .thumb { -fx-background-color: -accent; -fx-background-radius: 1; }
 .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-width: 0; -fx-pref-height: 0; }
 .scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: ""; }
+/* Keep the event stream's scrollbar usable even with tens of thousands of rows.
+   JavaFX derives minimum thumb length from the end-button breadth. */
+#eventTable .scroll-bar:vertical {
+    -fx-min-width: 20; -fx-pref-width: 20; -fx-max-width: 20;
+    -fx-background-color: -panel;
+    -fx-border-color: transparent transparent transparent -line;
+    -fx-border-width: 0 0 0 1;
+}
+#eventTable .scroll-bar:vertical .track-background,
+#eventTable .scroll-bar:vertical .track {
+    -fx-background-color: -raised; -fx-background-radius: 0; -fx-background-insets: 0;
+}
+#eventTable .scroll-bar:vertical .thumb {
+    -fx-background-color: -gold; -fx-background-insets: 2;
+    -fx-background-radius: 2; -fx-cursor: hand;
+}
+#eventTable .scroll-bar:vertical .thumb:hover,
+#eventTable .scroll-bar:vertical .thumb:pressed { -fx-background-color: #FFE6AF; }
+#eventTable .scroll-bar:vertical .increment-button,
+#eventTable .scroll-bar:vertical .decrement-button {
+    -fx-min-width: 18; -fx-pref-width: 18;
+    -fx-min-height: 18; -fx-pref-height: 18;
+    -fx-padding: 4; -fx-background-color: -panel; -fx-cursor: hand;
+}
+#eventTable .scroll-bar:vertical .increment-button:hover,
+#eventTable .scroll-bar:vertical .decrement-button:hover { -fx-background-color: -line; }
+#eventTable .scroll-bar:vertical .increment-arrow,
+#eventTable .scroll-bar:vertical .decrement-arrow {
+    -fx-padding: 3 4; -fx-background-color: -ink;
+}
+#eventTable .scroll-bar:vertical .increment-arrow { -fx-shape: "M 0 0 L 4 0 L 2 3 Z"; }
+#eventTable .scroll-bar:vertical .decrement-arrow { -fx-shape: "M 0 3 L 4 3 L 2 0 Z"; }
 .corner { -fx-background-color: -canvas; }
 .raw-area { -fx-font-family: "Monospaced"; -fx-font-size: 10px; -fx-text-fill: -ink; -fx-background-color: -canvas; -fx-border-color: -line; -fx-border-width: 1; -fx-padding: 0; -fx-background-radius: 0; }
 .raw-area .content { -fx-background-color: -canvas; -fx-background-radius: 0; -fx-padding: 11; }

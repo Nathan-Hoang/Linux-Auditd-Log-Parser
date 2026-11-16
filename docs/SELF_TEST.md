@@ -164,7 +164,7 @@ instance. Expect an empty workspace until you open a file or load demo.
 | --- | --- |
 | Date, machine and Java version | |
 | Automated build and 154 tests | |
-| Startup, filters, details and statistics | |
+| Startup, filters, details and statistics  | |
 | Clipboard, file chooser and Windows scaling | |
 | Reference files and outcome regressions | |
 | Failed import preserves data | |
