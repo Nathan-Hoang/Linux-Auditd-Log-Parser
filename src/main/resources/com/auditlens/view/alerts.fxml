@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auditlens.controller.AlertsController"
+      fx:id="alertsPage" spacing="12">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="editRulesButton" text="Edit rules" onAction="#editRules" styleClass="secondary-button"/>
+        <Button fx:id="refreshLibraryButton" text="Refresh" onAction="#refreshLibrary" styleClass="text-button"/>
+        <Button fx:id="runAnalysisButton" text="Run analysis" onAction="#runAnalysis" styleClass="primary-button"/>
+        <Button fx:id="cancelAnalysisButton" text="Cancel" onAction="#cancelAnalysis" styleClass="text-button"/>
+        <Label fx:id="rulesLabel" text="No rules loaded" styleClass="muted" wrapText="true" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <Label fx:id="analysisLabel" text="Reading rule library…" styleClass="muted" wrapText="true" maxHeight="100"/>
+    <SplitPane dividerPositions="0.58" VBox.vgrow="ALWAYS" minHeight="180" styleClass="event-split">
+        <TableView fx:id="findingsTable" minWidth="300"/>
+        <VBox spacing="6" minWidth="280" styleClass="inspector-body" style="-fx-padding: 8;">
+            <Label text="FINDING AND EVIDENCE" styleClass="eyebrow"/>
+            <TextArea fx:id="findingExplanation" editable="false" wrapText="true" prefRowCount="7" minHeight="65" maxHeight="175" styleClass="finding-explanation"/>
+            <ListView fx:id="evidenceList" VBox.vgrow="ALWAYS" minHeight="40"/>
+            <HBox spacing="8">
+                <Button fx:id="evidenceDetailsButton" text="Open evidence" onAction="#openEvidence" styleClass="secondary-button"/>
+                <Button fx:id="evidenceEventsButton" text="Show in Events" onAction="#showEvidenceInEvents" styleClass="text-button"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+    <Label text="Analysis uses the complete imported dataset, independently of event filters. Severity reflects the rule author's judgment." wrapText="true" styleClass="tiny, muted"/>
+</VBox>

@@ -1,0 +1,18 @@
+# Import through Alerts > Edit rules > Import YAML, then Save.
+# With samples/detection-demo.log, this rule produces six findings.
+version: 1
+
+rules:
+  - id: demo-failed-authentication
+    name: Failed authentication
+    description: An authentication event reported failure. Review the account and original record.
+    enabled: true
+    severity: medium
+    match:
+      all:
+        - field: category
+          operator: equals
+          value: authentication
+        - field: outcome
+          operator: equals
+          value: failure

@@ -48,6 +48,9 @@ public final class MainController implements AutoCloseable {
     @FXML private TableView<ParseIssue> issuesTable;
     @FXML private VBox eventsPage, diagnosticsPage, inspectorFields, categoryBreakdown, outcomeBreakdown;
     @FXML private ScrollPane statisticsPage;
+    @FXML private VBox alerts;
+    @FXML private Button alertsNav;
+    @FXML private AlertsController alertsController;
     @FXML private TextArea inspectorRaw, issueRaw;
     @FXML private StatusBar statusBar;
 
@@ -69,6 +72,14 @@ public final class MainController implements AutoCloseable {
     private File lastDirectory;
 
     @FXML private void initialize() {
+        alertsController.configure(() -> session, this::openDetailsFor, index -> {
+            resetFilters(); showEvents();
+            // The table may have a user-selected sort order. Locate the exact projected occurrence.
+            var row = session.events().get(index);
+            for (int i = 0; i < eventTable.getItems().size(); i++) if (eventTable.getItems().get(i) == row) {
+                eventTable.getSelectionModel().select(i); eventTable.scrollTo(i); break;
+            }
+        });
         configureEventTable(); configureIssuesTable();
         categoryFilter.getItems().add(new Choice<>("All categories", null));
         for (var c : EventCategory.values()) categoryFilter.getItems().add(new Choice<>(c.label(), c));
@@ -234,6 +245,7 @@ public final class MainController implements AutoCloseable {
         repository.clear();
         repository.addAll(next.domainEvents());
         closeDetails(); session = next;
+        alertsController.sessionChanged();
         issues.setAll(session.issues()); issueRaw.clear();
         sourceName.setText(session.name());
         sourceName.setTooltip(new Tooltip(session.source()));
@@ -245,6 +257,7 @@ public final class MainController implements AutoCloseable {
     @FXML public void clearWorkspace() {
         if (busy) return;
         closeDetails(); repository.clear(); session = null; issues.clear(); issueRaw.clear();
+        alertsController.sessionChanged();
         resetFilters(); refreshStatistics(); inspect(null);
         sourceBadge.setText("EMPTY"); sourceName.setText("No log loaded"); sourceName.setTooltip(null);
         sourceHint.setText("Open a log or explore the demo dataset");
@@ -293,6 +306,9 @@ public final class MainController implements AutoCloseable {
 
     @FXML public void openDetails() {
         var event = eventTable.getSelectionModel().getSelectedItem(); if (event == null) return;
+        openDetailsFor(event);
+    }
+    private void openDetailsFor(EventRow event) {
         try {
             closeDetails();
             var loader = new FXMLLoader(getClass().getResource("/com/auditlens/view/event-details.fxml"));
@@ -343,16 +359,18 @@ public final class MainController implements AutoCloseable {
     @FXML public void showEvents() { showPage(eventsPage, eventsNav, "Event workspace", "A clearer view of what happened on your Linux host."); }
     @FXML public void showStatistics() { showPage(statisticsPage, statisticsNav, "Dataset overview", "The complete audit trail, summarized without losing its context."); }
     @FXML public void showDiagnostics() { showPage(diagnosticsPage, diagnosticsNav, "Parsing diagnostics", "Inspect the lines that could not be interpreted."); }
+    @FXML public void showAlerts() { showPage(alerts, alertsNav, "Rule-based alerts", "Review findings and their original audit evidence."); }
     private void showPage(Node page, Button navigation, String title, String subtitle) {
-        for (var candidate : List.of(eventsPage, statisticsPage, diagnosticsPage)) {
+        for (var candidate : List.of(eventsPage, statisticsPage, diagnosticsPage, alerts)) {
             candidate.setVisible(candidate == page); candidate.setManaged(candidate == page);
         }
-        for (var button : List.of(eventsNav, statisticsNav, diagnosticsNav)) {
+        for (var button : List.of(eventsNav, statisticsNav, diagnosticsNav, alertsNav)) {
             button.getStyleClass().remove("active"); if (button == navigation) button.getStyleClass().add("active");
         }
         pageTitle.setText(title); pageSubtitle.setText(subtitle);
     }
     private void updateActions() {
+        alertsController.setImportBusy(busy);
         openButton.setDisable(busy); demoButton.setDisable(busy); clearButton.setDisable(busy || session == null);
     }
     private void styleDialog(Dialog<?> dialog) {
@@ -373,7 +391,9 @@ public final class MainController implements AutoCloseable {
     public boolean isBusy() { return busy; }
     public ImportSession currentSession() { return session; }
     public List<AuditEvent> currentEvents() { return repository.findAll(); }
+    public AlertsController alertsController() { return alertsController; }
     @Override public void close() {
+        alertsController.close();
         searchDelay.stop(); if (activeTask != null) activeTask.cancel(true); worker.shutdownNow(); closeDetails();
     }
 }

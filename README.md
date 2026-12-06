@@ -16,6 +16,20 @@ native JavaFX desktop application with FXML and CSS.
 
 ![Event workspace](docs/screenshots/events.png)
 
+## YAML rule-based alerts
+
+The project-root `rules/` folder is a persistent rule library, loaded automatically
+at startup. Open **Alerts → Edit rules** for a separate YAML editor window with
+New, Import YAML, Save, Delete and Refresh. You can also drop YAML files into the
+folder and click Refresh. Imports become editable drafts; Save persists them.
+Rules support individual-event conditions and repeated activity within sliding
+time windows. Each finding links to original event evidence.
+For a reproducible two-finding demonstration, import `samples/detection-demo.log`.
+See [the rule-writing guide and lecturer walkthrough](docs/DETECTION_RULES.md).
+The [501-event presentation demo](docs/PRESENTATION_DEMO.md) includes a larger
+synthetic log and an extra Low-severity rule for demonstrating all three labels.
+The feature uses Maven-managed SnakeYAML Engine 3.2 and keeps the Java 21 target.
+
 ## Run on your Windows computer
 
 1. Extract the project so `pom.xml` is directly inside:

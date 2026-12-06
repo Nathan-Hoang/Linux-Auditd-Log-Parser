@@ -1,0 +1,35 @@
+version: 1
+
+rules:
+  - id: execution-from-temp
+    name: Execution from temporary directory
+    description: Review a program executed from /tmp. This may be legitimate activity.
+    enabled: true
+    severity: medium
+    match:
+      all:
+        - field: category
+          operator: equals
+          value: execution
+        - field: executable
+          operator: starts_with
+          value: "/tmp/"
+
+  - id: repeated-auth-failures
+    name: Repeated authentication failures
+    description: Review repeated failed authentication for the same host and account.
+    enabled: true
+    severity: high
+    match:
+      all:
+        - field: category
+          operator: equals
+          value: authentication
+        - field: outcome
+          operator: equals
+          value: failure
+    aggregate:
+      group_by: [host, account]
+      window_seconds: 60
+      threshold: 5
+      cooldown_seconds: 60

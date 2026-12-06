@@ -1,0 +1,17 @@
+# Import alongside the shipped defaults for all three severity labels.
+# On detection-demo-501.log this rule produces 11 Low findings.
+version: 1
+rules:
+  - id: presentation-identity-command
+    name: Identity command executed
+    description: The id utility ran. Review its context; this is commonly legitimate activity.
+    enabled: true
+    severity: low
+    match:
+      all:
+        - field: category
+          operator: equals
+          value: execution
+        - field: executable
+          operator: equals
+          value: "/usr/bin/id"

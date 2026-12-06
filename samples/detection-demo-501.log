@@ -1,0 +1,1005 @@
+node=web-01 type=USER_AUTH msg=audit(1796630400.125:10001): pid=2201 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630405.125:10003): pid=2203 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630410.125:10005): pid=2205 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630415.125:10007): pid=2207 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630420.125:10009): pid=2209 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630425.125:10011): pid=2211 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630430.125:10013): pid=2213 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.11 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630520.125:10015): pid=2215 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630525.125:10017): pid=2217 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630530.125:10019): pid=2219 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630535.125:10021): pid=2221 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630540.125:10023): pid=2223 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630545.125:10025): pid=2225 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630550.125:10027): pid=2227 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.13 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630640.125:10029): pid=2229 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630645.125:10031): pid=2231 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630650.125:10033): pid=2233 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630655.125:10035): pid=2235 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630660.125:10037): pid=2237 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630665.125:10039): pid=2239 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796630670.125:10041): pid=2241 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.15 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630760.125:10043): pid=2243 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630765.125:10045): pid=2245 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630770.125:10047): pid=2247 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630775.125:10049): pid=2249 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630780.125:10051): pid=2251 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630785.125:10053): pid=2253 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796630790.125:10055): pid=2255 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.17 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630880.125:10057): pid=2257 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630885.125:10059): pid=2259 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630890.125:10061): pid=2261 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630895.125:10063): pid=2263 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630900.125:10065): pid=2265 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630905.125:10067): pid=2267 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796630910.125:10069): pid=2269 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.19 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631000.125:10071): pid=2271 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631005.125:10073): pid=2273 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631010.125:10075): pid=2275 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631015.125:10077): pid=2277 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631020.125:10079): pid=2279 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631025.125:10081): pid=2281 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631030.125:10083): pid=2283 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.21 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631120.125:10085): pid=2285 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631125.125:10087): pid=2287 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631130.125:10089): pid=2289 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631135.125:10091): pid=2291 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631140.125:10093): pid=2293 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631145.125:10095): pid=2295 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796631150.125:10097): pid=2297 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.23 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631240.125:10099): pid=2299 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631245.125:10101): pid=2301 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631250.125:10103): pid=2303 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631255.125:10105): pid=2305 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631260.125:10107): pid=2307 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631265.125:10109): pid=2309 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=db-01 type=USER_AUTH msg=audit(1796631270.125:10111): pid=2311 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.25 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631360.125:10113): pid=2313 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631365.125:10115): pid=2315 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631370.125:10117): pid=2317 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631375.125:10119): pid=2319 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631380.125:10121): pid=2321 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631385.125:10123): pid=2323 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=build-01 type=USER_AUTH msg=audit(1796631390.125:10125): pid=2325 uid=0 auid=1001 ses=7 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.27 terminal=ssh res=failed'
+node=web-01 type=USER_AUTH msg=audit(1796632400.125:10127): pid=3101 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632407.125:10129): pid=3103 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632414.125:10131): pid=3105 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632421.125:10133): pid=3107 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632428.125:10135): pid=3109 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632435.125:10137): pid=3111 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632442.125:10139): pid=3113 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632449.125:10141): pid=3115 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632456.125:10143): pid=3117 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632463.125:10145): pid=3119 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632470.125:10147): pid=3121 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632477.125:10149): pid=3123 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632484.125:10151): pid=3125 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632491.125:10153): pid=3127 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632498.125:10155): pid=3129 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632505.125:10157): pid=3131 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632512.125:10159): pid=3133 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632519.125:10161): pid=3135 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632526.125:10163): pid=3137 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632533.125:10165): pid=3139 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632540.125:10167): pid=3141 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632547.125:10169): pid=3143 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632554.125:10171): pid=3145 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632561.125:10173): pid=3147 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632568.125:10175): pid=3149 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632575.125:10177): pid=3151 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632582.125:10179): pid=3153 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632589.125:10181): pid=3155 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632596.125:10183): pid=3157 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632603.125:10185): pid=3159 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632610.125:10187): pid=3161 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632617.125:10189): pid=3163 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632624.125:10191): pid=3165 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632631.125:10193): pid=3167 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632638.125:10195): pid=3169 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632645.125:10197): pid=3171 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632652.125:10199): pid=3173 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632659.125:10201): pid=3175 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632666.125:10203): pid=3177 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632673.125:10205): pid=3179 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632680.125:10207): pid=3181 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632687.125:10209): pid=3183 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632694.125:10211): pid=3185 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632701.125:10213): pid=3187 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632708.125:10215): pid=3189 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632715.125:10217): pid=3191 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632722.125:10219): pid=3193 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632729.125:10221): pid=3195 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632736.125:10223): pid=3197 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632743.125:10225): pid=3199 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632750.125:10227): pid=3201 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632757.125:10229): pid=3203 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632764.125:10231): pid=3205 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632771.125:10233): pid=3207 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632778.125:10235): pid=3209 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632785.125:10237): pid=3211 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632792.125:10239): pid=3213 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632799.125:10241): pid=3215 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632806.125:10243): pid=3217 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632813.125:10245): pid=3219 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632820.125:10247): pid=3221 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632827.125:10249): pid=3223 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632834.125:10251): pid=3225 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632841.125:10253): pid=3227 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632848.125:10255): pid=3229 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632855.125:10257): pid=3231 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632862.125:10259): pid=3233 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632869.125:10261): pid=3235 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632876.125:10263): pid=3237 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632883.125:10265): pid=3239 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632890.125:10267): pid=3241 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632897.125:10269): pid=3243 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632904.125:10271): pid=3245 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632911.125:10273): pid=3247 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632918.125:10275): pid=3249 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632925.125:10277): pid=3251 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632932.125:10279): pid=3253 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632939.125:10281): pid=3255 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632946.125:10283): pid=3257 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632953.125:10285): pid=3259 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632960.125:10287): pid=3261 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632967.125:10289): pid=3263 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632974.125:10291): pid=3265 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796632981.125:10293): pid=3267 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796632988.125:10295): pid=3269 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796632995.125:10297): pid=3271 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633002.125:10299): pid=3273 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633009.125:10301): pid=3275 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633016.125:10303): pid=3277 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633023.125:10305): pid=3279 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633030.125:10307): pid=3281 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633037.125:10309): pid=3283 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633044.125:10311): pid=3285 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633051.125:10313): pid=3287 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633058.125:10315): pid=3289 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633065.125:10317): pid=3291 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633072.125:10319): pid=3293 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633079.125:10321): pid=3295 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633086.125:10323): pid=3297 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633093.125:10325): pid=3299 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633100.125:10327): pid=3301 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633107.125:10329): pid=3303 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633114.125:10331): pid=3305 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633121.125:10333): pid=3307 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633128.125:10335): pid=3309 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633135.125:10337): pid=3311 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633142.125:10339): pid=3313 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633149.125:10341): pid=3315 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633156.125:10343): pid=3317 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633163.125:10345): pid=3319 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633170.125:10347): pid=3321 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633177.125:10349): pid=3323 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633184.125:10351): pid=3325 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633191.125:10353): pid=3327 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633198.125:10355): pid=3329 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633205.125:10357): pid=3331 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633212.125:10359): pid=3333 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633219.125:10361): pid=3335 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633226.125:10363): pid=3337 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633233.125:10365): pid=3339 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633240.125:10367): pid=3341 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633247.125:10369): pid=3343 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633254.125:10371): pid=3345 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633261.125:10373): pid=3347 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633268.125:10375): pid=3349 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633275.125:10377): pid=3351 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633282.125:10379): pid=3353 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633289.125:10381): pid=3355 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633296.125:10383): pid=3357 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633303.125:10385): pid=3359 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633310.125:10387): pid=3361 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633317.125:10389): pid=3363 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633324.125:10391): pid=3365 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633331.125:10393): pid=3367 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633338.125:10395): pid=3369 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=USER_AUTH msg=audit(1796633345.125:10397): pid=3371 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=db-01 type=USER_AUTH msg=audit(1796633352.125:10399): pid=3373 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="bob" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=build-01 type=USER_AUTH msg=audit(1796633359.125:10401): pid=3375 uid=0 auid=1001 ses=9 msg='op=PAM:authentication acct="carol" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.51 terminal=ssh res=success'
+node=web-01 type=SYSCALL msg=audit(1796633600.125:10403): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4101 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633600.125:10403): argc=1 a0="/tmp/helper"
+node=web-01 type=PATH msg=audit(1796633600.125:10403): item=0 name="/tmp/helper" inode=60001 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633607.125:10405): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4103 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633607.125:10405): argc=1 a0="/tmp/helper"
+node=db-01 type=PATH msg=audit(1796633607.125:10405): item=0 name="/tmp/helper" inode=60003 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633614.125:10407): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4105 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633614.125:10407): argc=1 a0="/tmp/helper"
+node=build-01 type=PATH msg=audit(1796633614.125:10407): item=0 name="/tmp/helper" inode=60005 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633621.125:10409): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4107 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633621.125:10409): argc=1 a0="/tmp/helper"
+node=web-01 type=PATH msg=audit(1796633621.125:10409): item=0 name="/tmp/helper" inode=60007 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633628.125:10411): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4109 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633628.125:10411): argc=1 a0="/tmp/helper"
+node=db-01 type=PATH msg=audit(1796633628.125:10411): item=0 name="/tmp/helper" inode=60009 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633635.125:10413): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4111 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633635.125:10413): argc=1 a0="/tmp/helper"
+node=build-01 type=PATH msg=audit(1796633635.125:10413): item=0 name="/tmp/helper" inode=60011 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633642.125:10415): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4113 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633642.125:10415): argc=1 a0="/tmp/helper"
+node=web-01 type=PATH msg=audit(1796633642.125:10415): item=0 name="/tmp/helper" inode=60013 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633649.125:10417): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4115 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633649.125:10417): argc=1 a0="/tmp/helper"
+node=db-01 type=PATH msg=audit(1796633649.125:10417): item=0 name="/tmp/helper" inode=60015 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633656.125:10419): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4117 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633656.125:10419): argc=1 a0="/tmp/helper"
+node=build-01 type=PATH msg=audit(1796633656.125:10419): item=0 name="/tmp/helper" inode=60017 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633663.125:10421): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4119 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633663.125:10421): argc=1 a0="/tmp/helper"
+node=web-01 type=PATH msg=audit(1796633663.125:10421): item=0 name="/tmp/helper" inode=60019 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633670.125:10423): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4121 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633670.125:10423): argc=1 a0="/tmp/helper"
+node=db-01 type=PATH msg=audit(1796633670.125:10423): item=0 name="/tmp/helper" inode=60021 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633677.125:10425): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4123 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633677.125:10425): argc=1 a0="/tmp/helper"
+node=build-01 type=PATH msg=audit(1796633677.125:10425): item=0 name="/tmp/helper" inode=60023 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633684.125:10427): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4125 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633684.125:10427): argc=1 a0="/tmp/helper"
+node=web-01 type=PATH msg=audit(1796633684.125:10427): item=0 name="/tmp/helper" inode=60025 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633691.125:10429): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4127 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633691.125:10429): argc=1 a0="/tmp/helper"
+node=db-01 type=PATH msg=audit(1796633691.125:10429): item=0 name="/tmp/helper" inode=60027 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633698.125:10431): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4129 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633698.125:10431): argc=1 a0="/tmp/helper"
+node=build-01 type=PATH msg=audit(1796633698.125:10431): item=0 name="/tmp/helper" inode=60029 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633705.125:10433): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4131 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633705.125:10433): argc=1 a0="/tmp/helper"
+node=web-01 type=PATH msg=audit(1796633705.125:10433): item=0 name="/tmp/helper" inode=60031 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633712.125:10435): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4133 auid=1001 uid=1001 gid=1001 euid=1001 comm="helper" exe="/tmp/helper" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633712.125:10435): argc=1 a0="/tmp/helper"
+node=db-01 type=PATH msg=audit(1796633712.125:10435): item=0 name="/tmp/helper" inode=60033 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633719.125:10437): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4135 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633719.125:10437): argc=1 a0="/usr/bin/id"
+node=build-01 type=PATH msg=audit(1796633719.125:10437): item=0 name="/usr/bin/id" inode=60035 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633726.125:10439): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4137 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633726.125:10439): argc=1 a0="/usr/bin/id"
+node=web-01 type=PATH msg=audit(1796633726.125:10439): item=0 name="/usr/bin/id" inode=60037 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633733.125:10441): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4139 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633733.125:10441): argc=1 a0="/usr/bin/id"
+node=db-01 type=PATH msg=audit(1796633733.125:10441): item=0 name="/usr/bin/id" inode=60039 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633740.125:10443): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4141 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633740.125:10443): argc=1 a0="/usr/bin/id"
+node=build-01 type=PATH msg=audit(1796633740.125:10443): item=0 name="/usr/bin/id" inode=60041 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633747.125:10445): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4143 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633747.125:10445): argc=1 a0="/usr/bin/id"
+node=web-01 type=PATH msg=audit(1796633747.125:10445): item=0 name="/usr/bin/id" inode=60043 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633754.125:10447): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4145 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633754.125:10447): argc=1 a0="/usr/bin/id"
+node=db-01 type=PATH msg=audit(1796633754.125:10447): item=0 name="/usr/bin/id" inode=60045 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633761.125:10449): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4147 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633761.125:10449): argc=1 a0="/usr/bin/id"
+node=build-01 type=PATH msg=audit(1796633761.125:10449): item=0 name="/usr/bin/id" inode=60047 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633768.125:10451): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4149 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633768.125:10451): argc=1 a0="/usr/bin/id"
+node=web-01 type=PATH msg=audit(1796633768.125:10451): item=0 name="/usr/bin/id" inode=60049 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633775.125:10453): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4151 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633775.125:10453): argc=1 a0="/usr/bin/id"
+node=db-01 type=PATH msg=audit(1796633775.125:10453): item=0 name="/usr/bin/id" inode=60051 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633782.125:10455): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4153 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633782.125:10455): argc=1 a0="/usr/bin/id"
+node=build-01 type=PATH msg=audit(1796633782.125:10455): item=0 name="/usr/bin/id" inode=60053 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633789.125:10457): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4155 auid=1001 uid=1001 gid=1001 euid=1001 comm="id" exe="/usr/bin/id" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633789.125:10457): argc=1 a0="/usr/bin/id"
+node=web-01 type=PATH msg=audit(1796633789.125:10457): item=0 name="/usr/bin/id" inode=60055 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633796.125:10459): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4157 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633796.125:10459): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796633796.125:10459): item=0 name="/usr/bin/ls" inode=60057 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633803.125:10461): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4159 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633803.125:10461): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796633803.125:10461): item=0 name="/usr/bin/cat" inode=60059 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633810.125:10463): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4161 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633810.125:10463): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796633810.125:10463): item=0 name="/usr/bin/python3" inode=60061 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633817.125:10465): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4163 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633817.125:10465): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796633817.125:10465): item=0 name="/usr/bin/bash" inode=60063 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633824.125:10467): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4165 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633824.125:10467): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796633824.125:10467): item=0 name="/usr/bin/git" inode=60065 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633831.125:10469): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4167 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633831.125:10469): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796633831.125:10469): item=0 name="/usr/bin/ls" inode=60067 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633838.125:10471): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4169 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633838.125:10471): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796633838.125:10471): item=0 name="/usr/bin/cat" inode=60069 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633845.125:10473): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4171 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633845.125:10473): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796633845.125:10473): item=0 name="/usr/bin/python3" inode=60071 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633852.125:10475): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4173 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633852.125:10475): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796633852.125:10475): item=0 name="/usr/bin/bash" inode=60073 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633859.125:10477): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4175 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633859.125:10477): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796633859.125:10477): item=0 name="/usr/bin/git" inode=60075 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633866.125:10479): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4177 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633866.125:10479): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796633866.125:10479): item=0 name="/usr/bin/ls" inode=60077 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633873.125:10481): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4179 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633873.125:10481): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796633873.125:10481): item=0 name="/usr/bin/cat" inode=60079 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633880.125:10483): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4181 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633880.125:10483): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796633880.125:10483): item=0 name="/usr/bin/python3" inode=60081 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633887.125:10485): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4183 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633887.125:10485): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796633887.125:10485): item=0 name="/usr/bin/bash" inode=60083 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633894.125:10487): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4185 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633894.125:10487): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796633894.125:10487): item=0 name="/usr/bin/git" inode=60085 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633901.125:10489): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4187 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633901.125:10489): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796633901.125:10489): item=0 name="/usr/bin/ls" inode=60087 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633908.125:10491): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4189 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633908.125:10491): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796633908.125:10491): item=0 name="/usr/bin/cat" inode=60089 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633915.125:10493): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4191 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633915.125:10493): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796633915.125:10493): item=0 name="/usr/bin/python3" inode=60091 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633922.125:10495): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4193 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633922.125:10495): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796633922.125:10495): item=0 name="/usr/bin/bash" inode=60093 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633929.125:10497): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4195 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633929.125:10497): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796633929.125:10497): item=0 name="/usr/bin/git" inode=60095 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633936.125:10499): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4197 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633936.125:10499): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796633936.125:10499): item=0 name="/usr/bin/ls" inode=60097 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633943.125:10501): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4199 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633943.125:10501): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796633943.125:10501): item=0 name="/usr/bin/cat" inode=60099 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633950.125:10503): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4201 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633950.125:10503): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796633950.125:10503): item=0 name="/usr/bin/python3" inode=60101 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633957.125:10505): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4203 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633957.125:10505): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796633957.125:10505): item=0 name="/usr/bin/bash" inode=60103 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633964.125:10507): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4205 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633964.125:10507): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796633964.125:10507): item=0 name="/usr/bin/git" inode=60105 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633971.125:10509): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4207 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633971.125:10509): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796633971.125:10509): item=0 name="/usr/bin/ls" inode=60107 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633978.125:10511): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4209 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633978.125:10511): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796633978.125:10511): item=0 name="/usr/bin/cat" inode=60109 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796633985.125:10513): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4211 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796633985.125:10513): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796633985.125:10513): item=0 name="/usr/bin/python3" inode=60111 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796633992.125:10515): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4213 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796633992.125:10515): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796633992.125:10515): item=0 name="/usr/bin/bash" inode=60113 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796633999.125:10517): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4215 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796633999.125:10517): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796633999.125:10517): item=0 name="/usr/bin/git" inode=60115 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634006.125:10519): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4217 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634006.125:10519): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634006.125:10519): item=0 name="/usr/bin/ls" inode=60117 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634013.125:10521): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4219 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634013.125:10521): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634013.125:10521): item=0 name="/usr/bin/cat" inode=60119 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634020.125:10523): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4221 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634020.125:10523): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634020.125:10523): item=0 name="/usr/bin/python3" inode=60121 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634027.125:10525): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4223 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634027.125:10525): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796634027.125:10525): item=0 name="/usr/bin/bash" inode=60123 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634034.125:10527): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4225 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634034.125:10527): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796634034.125:10527): item=0 name="/usr/bin/git" inode=60125 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634041.125:10529): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4227 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634041.125:10529): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796634041.125:10529): item=0 name="/usr/bin/ls" inode=60127 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634048.125:10531): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4229 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634048.125:10531): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796634048.125:10531): item=0 name="/usr/bin/cat" inode=60129 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634055.125:10533): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4231 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634055.125:10533): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796634055.125:10533): item=0 name="/usr/bin/python3" inode=60131 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634062.125:10535): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4233 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634062.125:10535): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796634062.125:10535): item=0 name="/usr/bin/bash" inode=60133 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634069.125:10537): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4235 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634069.125:10537): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796634069.125:10537): item=0 name="/usr/bin/git" inode=60135 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634076.125:10539): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4237 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634076.125:10539): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796634076.125:10539): item=0 name="/usr/bin/ls" inode=60137 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634083.125:10541): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4239 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634083.125:10541): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796634083.125:10541): item=0 name="/usr/bin/cat" inode=60139 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634090.125:10543): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4241 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634090.125:10543): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796634090.125:10543): item=0 name="/usr/bin/python3" inode=60141 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634097.125:10545): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4243 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634097.125:10545): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796634097.125:10545): item=0 name="/usr/bin/bash" inode=60143 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634104.125:10547): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4245 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634104.125:10547): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796634104.125:10547): item=0 name="/usr/bin/git" inode=60145 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634111.125:10549): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4247 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634111.125:10549): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634111.125:10549): item=0 name="/usr/bin/ls" inode=60147 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634118.125:10551): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4249 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634118.125:10551): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634118.125:10551): item=0 name="/usr/bin/cat" inode=60149 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634125.125:10553): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4251 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634125.125:10553): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634125.125:10553): item=0 name="/usr/bin/python3" inode=60151 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634132.125:10555): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4253 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634132.125:10555): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796634132.125:10555): item=0 name="/usr/bin/bash" inode=60153 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634139.125:10557): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4255 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634139.125:10557): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796634139.125:10557): item=0 name="/usr/bin/git" inode=60155 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634146.125:10559): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4257 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634146.125:10559): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796634146.125:10559): item=0 name="/usr/bin/ls" inode=60157 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634153.125:10561): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4259 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634153.125:10561): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796634153.125:10561): item=0 name="/usr/bin/cat" inode=60159 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634160.125:10563): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4261 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634160.125:10563): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796634160.125:10563): item=0 name="/usr/bin/python3" inode=60161 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634167.125:10565): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4263 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634167.125:10565): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796634167.125:10565): item=0 name="/usr/bin/bash" inode=60163 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634174.125:10567): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4265 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634174.125:10567): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796634174.125:10567): item=0 name="/usr/bin/git" inode=60165 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634181.125:10569): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4267 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634181.125:10569): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796634181.125:10569): item=0 name="/usr/bin/ls" inode=60167 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634188.125:10571): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4269 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634188.125:10571): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796634188.125:10571): item=0 name="/usr/bin/cat" inode=60169 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634195.125:10573): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4271 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634195.125:10573): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796634195.125:10573): item=0 name="/usr/bin/python3" inode=60171 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634202.125:10575): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4273 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634202.125:10575): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796634202.125:10575): item=0 name="/usr/bin/bash" inode=60173 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634209.125:10577): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4275 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634209.125:10577): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796634209.125:10577): item=0 name="/usr/bin/git" inode=60175 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634216.125:10579): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4277 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634216.125:10579): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634216.125:10579): item=0 name="/usr/bin/ls" inode=60177 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634223.125:10581): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4279 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634223.125:10581): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634223.125:10581): item=0 name="/usr/bin/cat" inode=60179 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634230.125:10583): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4281 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634230.125:10583): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634230.125:10583): item=0 name="/usr/bin/python3" inode=60181 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634237.125:10585): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4283 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634237.125:10585): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796634237.125:10585): item=0 name="/usr/bin/bash" inode=60183 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634244.125:10587): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4285 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634244.125:10587): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796634244.125:10587): item=0 name="/usr/bin/git" inode=60185 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634251.125:10589): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4287 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634251.125:10589): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796634251.125:10589): item=0 name="/usr/bin/ls" inode=60187 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634258.125:10591): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4289 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634258.125:10591): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796634258.125:10591): item=0 name="/usr/bin/cat" inode=60189 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634265.125:10593): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4291 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634265.125:10593): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796634265.125:10593): item=0 name="/usr/bin/python3" inode=60191 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634272.125:10595): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4293 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634272.125:10595): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796634272.125:10595): item=0 name="/usr/bin/bash" inode=60193 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634279.125:10597): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4295 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634279.125:10597): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796634279.125:10597): item=0 name="/usr/bin/git" inode=60195 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634286.125:10599): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4297 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634286.125:10599): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796634286.125:10599): item=0 name="/usr/bin/ls" inode=60197 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634293.125:10601): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4299 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634293.125:10601): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796634293.125:10601): item=0 name="/usr/bin/cat" inode=60199 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634300.125:10603): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4301 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634300.125:10603): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796634300.125:10603): item=0 name="/usr/bin/python3" inode=60201 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634307.125:10605): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4303 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634307.125:10605): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796634307.125:10605): item=0 name="/usr/bin/bash" inode=60203 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634314.125:10607): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4305 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634314.125:10607): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796634314.125:10607): item=0 name="/usr/bin/git" inode=60205 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634321.125:10609): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4307 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634321.125:10609): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634321.125:10609): item=0 name="/usr/bin/ls" inode=60207 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634328.125:10611): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4309 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634328.125:10611): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634328.125:10611): item=0 name="/usr/bin/cat" inode=60209 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634335.125:10613): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4311 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634335.125:10613): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634335.125:10613): item=0 name="/usr/bin/python3" inode=60211 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634342.125:10615): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4313 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634342.125:10615): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796634342.125:10615): item=0 name="/usr/bin/bash" inode=60213 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634349.125:10617): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4315 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634349.125:10617): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796634349.125:10617): item=0 name="/usr/bin/git" inode=60215 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634356.125:10619): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4317 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634356.125:10619): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796634356.125:10619): item=0 name="/usr/bin/ls" inode=60217 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634363.125:10621): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4319 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634363.125:10621): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796634363.125:10621): item=0 name="/usr/bin/cat" inode=60219 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634370.125:10623): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4321 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634370.125:10623): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796634370.125:10623): item=0 name="/usr/bin/python3" inode=60221 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634377.125:10625): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4323 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634377.125:10625): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796634377.125:10625): item=0 name="/usr/bin/bash" inode=60223 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634384.125:10627): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4325 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634384.125:10627): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796634384.125:10627): item=0 name="/usr/bin/git" inode=60225 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634391.125:10629): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4327 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634391.125:10629): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796634391.125:10629): item=0 name="/usr/bin/ls" inode=60227 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634398.125:10631): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4329 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634398.125:10631): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796634398.125:10631): item=0 name="/usr/bin/cat" inode=60229 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634405.125:10633): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4331 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634405.125:10633): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796634405.125:10633): item=0 name="/usr/bin/python3" inode=60231 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634412.125:10635): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4333 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634412.125:10635): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796634412.125:10635): item=0 name="/usr/bin/bash" inode=60233 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634419.125:10637): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4335 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634419.125:10637): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796634419.125:10637): item=0 name="/usr/bin/git" inode=60235 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634426.125:10639): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4337 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634426.125:10639): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634426.125:10639): item=0 name="/usr/bin/ls" inode=60237 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634433.125:10641): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4339 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634433.125:10641): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634433.125:10641): item=0 name="/usr/bin/cat" inode=60239 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634440.125:10643): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4341 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634440.125:10643): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634440.125:10643): item=0 name="/usr/bin/python3" inode=60241 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634447.125:10645): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4343 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634447.125:10645): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796634447.125:10645): item=0 name="/usr/bin/bash" inode=60243 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634454.125:10647): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4345 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634454.125:10647): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796634454.125:10647): item=0 name="/usr/bin/git" inode=60245 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634461.125:10649): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4347 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634461.125:10649): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796634461.125:10649): item=0 name="/usr/bin/ls" inode=60247 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634468.125:10651): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4349 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634468.125:10651): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796634468.125:10651): item=0 name="/usr/bin/cat" inode=60249 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634475.125:10653): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4351 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634475.125:10653): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796634475.125:10653): item=0 name="/usr/bin/python3" inode=60251 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634482.125:10655): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4353 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634482.125:10655): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796634482.125:10655): item=0 name="/usr/bin/bash" inode=60253 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634489.125:10657): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4355 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634489.125:10657): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796634489.125:10657): item=0 name="/usr/bin/git" inode=60255 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634496.125:10659): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4357 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634496.125:10659): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796634496.125:10659): item=0 name="/usr/bin/ls" inode=60257 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634503.125:10661): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4359 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634503.125:10661): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796634503.125:10661): item=0 name="/usr/bin/cat" inode=60259 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634510.125:10663): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4361 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634510.125:10663): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796634510.125:10663): item=0 name="/usr/bin/python3" inode=60261 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634517.125:10665): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4363 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634517.125:10665): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796634517.125:10665): item=0 name="/usr/bin/bash" inode=60263 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634524.125:10667): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4365 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634524.125:10667): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796634524.125:10667): item=0 name="/usr/bin/git" inode=60265 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634531.125:10669): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4367 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634531.125:10669): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634531.125:10669): item=0 name="/usr/bin/ls" inode=60267 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634538.125:10671): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4369 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634538.125:10671): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634538.125:10671): item=0 name="/usr/bin/cat" inode=60269 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634545.125:10673): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4371 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634545.125:10673): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634545.125:10673): item=0 name="/usr/bin/python3" inode=60271 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634552.125:10675): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4373 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634552.125:10675): argc=1 a0="/usr/bin/bash"
+node=db-01 type=PATH msg=audit(1796634552.125:10675): item=0 name="/usr/bin/bash" inode=60273 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634559.125:10677): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4375 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634559.125:10677): argc=1 a0="/usr/bin/git"
+node=build-01 type=PATH msg=audit(1796634559.125:10677): item=0 name="/usr/bin/git" inode=60275 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634566.125:10679): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4377 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634566.125:10679): argc=1 a0="/usr/bin/ls"
+node=web-01 type=PATH msg=audit(1796634566.125:10679): item=0 name="/usr/bin/ls" inode=60277 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634573.125:10681): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4379 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634573.125:10681): argc=1 a0="/usr/bin/cat"
+node=db-01 type=PATH msg=audit(1796634573.125:10681): item=0 name="/usr/bin/cat" inode=60279 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634580.125:10683): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4381 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634580.125:10683): argc=1 a0="/usr/bin/python3"
+node=build-01 type=PATH msg=audit(1796634580.125:10683): item=0 name="/usr/bin/python3" inode=60281 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634587.125:10685): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4383 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634587.125:10685): argc=1 a0="/usr/bin/bash"
+node=web-01 type=PATH msg=audit(1796634587.125:10685): item=0 name="/usr/bin/bash" inode=60283 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634594.125:10687): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4385 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634594.125:10687): argc=1 a0="/usr/bin/git"
+node=db-01 type=PATH msg=audit(1796634594.125:10687): item=0 name="/usr/bin/git" inode=60285 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634601.125:10689): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4387 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634601.125:10689): argc=1 a0="/usr/bin/ls"
+node=build-01 type=PATH msg=audit(1796634601.125:10689): item=0 name="/usr/bin/ls" inode=60287 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634608.125:10691): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4389 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634608.125:10691): argc=1 a0="/usr/bin/cat"
+node=web-01 type=PATH msg=audit(1796634608.125:10691): item=0 name="/usr/bin/cat" inode=60289 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634615.125:10693): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4391 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634615.125:10693): argc=1 a0="/usr/bin/python3"
+node=db-01 type=PATH msg=audit(1796634615.125:10693): item=0 name="/usr/bin/python3" inode=60291 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634622.125:10695): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4393 auid=1001 uid=1001 gid=1001 euid=1001 comm="bash" exe="/usr/bin/bash" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634622.125:10695): argc=1 a0="/usr/bin/bash"
+node=build-01 type=PATH msg=audit(1796634622.125:10695): item=0 name="/usr/bin/bash" inode=60293 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634629.125:10697): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4395 auid=1001 uid=1001 gid=1001 euid=1001 comm="git" exe="/usr/bin/git" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634629.125:10697): argc=1 a0="/usr/bin/git"
+node=web-01 type=PATH msg=audit(1796634629.125:10697): item=0 name="/usr/bin/git" inode=60295 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634636.125:10699): arch=c000003e syscall=59 success=yes exit=0 items=1 ppid=2101 pid=4397 auid=1001 uid=1001 gid=1001 euid=1001 comm="ls" exe="/usr/bin/ls" key="process_exec"
+node=db-01 type=EXECVE msg=audit(1796634636.125:10699): argc=1 a0="/usr/bin/ls"
+node=db-01 type=PATH msg=audit(1796634636.125:10699): item=0 name="/usr/bin/ls" inode=60297 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634643.125:10701): arch=c000003e syscall=59 success=no exit=-13 items=1 ppid=2101 pid=4399 auid=1001 uid=1001 gid=1001 euid=1001 comm="cat" exe="/usr/bin/cat" key="process_exec"
+node=build-01 type=EXECVE msg=audit(1796634643.125:10701): argc=1 a0="/usr/bin/cat"
+node=build-01 type=PATH msg=audit(1796634643.125:10701): item=0 name="/usr/bin/cat" inode=60299 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634650.125:10703): arch=c000003e syscall=59 success=no exit=-13 items=1 ppid=2101 pid=4401 auid=1001 uid=1001 gid=1001 euid=1001 comm="python3" exe="/usr/bin/python3" key="process_exec"
+node=web-01 type=EXECVE msg=audit(1796634650.125:10703): argc=1 a0="/usr/bin/python3"
+node=web-01 type=PATH msg=audit(1796634650.125:10703): item=0 name="/usr/bin/python3" inode=60301 dev=08:01 mode=0100755 ouid=0 ogid=0 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634900.125:10705): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5101 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796634900.125:10705): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796634900.125:10705): item=0 name="/var/log/app/service-1.log" inode=70001 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634907.125:10707): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5103 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796634907.125:10707): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796634907.125:10707): item=0 name="/var/log/app/service-3.log" inode=70003 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634914.125:10709): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5105 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796634914.125:10709): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796634914.125:10709): item=0 name="/var/log/app/service-5.log" inode=70005 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634921.125:10711): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5107 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796634921.125:10711): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796634921.125:10711): item=0 name="/var/log/app/service-7.log" inode=70007 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634928.125:10713): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5109 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796634928.125:10713): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796634928.125:10713): item=0 name="/var/log/app/service-9.log" inode=70009 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634935.125:10715): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5111 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796634935.125:10715): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796634935.125:10715): item=0 name="/var/log/app/service-11.log" inode=70011 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634942.125:10717): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5113 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796634942.125:10717): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796634942.125:10717): item=0 name="/var/log/app/service-13.log" inode=70013 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634949.125:10719): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5115 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796634949.125:10719): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796634949.125:10719): item=0 name="/var/log/app/service-15.log" inode=70015 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634956.125:10721): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5117 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796634956.125:10721): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796634956.125:10721): item=0 name="/var/log/app/service-17.log" inode=70017 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634963.125:10723): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5119 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796634963.125:10723): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796634963.125:10723): item=0 name="/var/log/app/service-19.log" inode=70019 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634970.125:10725): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5121 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796634970.125:10725): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796634970.125:10725): item=0 name="/var/log/app/service-21.log" inode=70021 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634977.125:10727): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5123 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796634977.125:10727): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796634977.125:10727): item=0 name="/var/log/app/service-23.log" inode=70023 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796634984.125:10729): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5125 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796634984.125:10729): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796634984.125:10729): item=0 name="/var/log/app/service-25.log" inode=70025 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796634991.125:10731): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5127 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796634991.125:10731): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796634991.125:10731): item=0 name="/var/log/app/service-27.log" inode=70027 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796634998.125:10733): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5129 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796634998.125:10733): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796634998.125:10733): item=0 name="/var/log/app/service-29.log" inode=70029 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635005.125:10735): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5131 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635005.125:10735): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635005.125:10735): item=0 name="/var/log/app/service-31.log" inode=70031 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635012.125:10737): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5133 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635012.125:10737): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635012.125:10737): item=0 name="/var/log/app/service-33.log" inode=70033 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635019.125:10739): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5135 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635019.125:10739): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635019.125:10739): item=0 name="/var/log/app/service-35.log" inode=70035 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635026.125:10741): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5137 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635026.125:10741): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635026.125:10741): item=0 name="/var/log/app/service-37.log" inode=70037 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635033.125:10743): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5139 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635033.125:10743): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635033.125:10743): item=0 name="/var/log/app/service-39.log" inode=70039 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635040.125:10745): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5141 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635040.125:10745): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635040.125:10745): item=0 name="/var/log/app/service-41.log" inode=70041 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635047.125:10747): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5143 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635047.125:10747): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635047.125:10747): item=0 name="/var/log/app/service-43.log" inode=70043 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635054.125:10749): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5145 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635054.125:10749): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635054.125:10749): item=0 name="/var/log/app/service-45.log" inode=70045 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635061.125:10751): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5147 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635061.125:10751): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635061.125:10751): item=0 name="/var/log/app/service-47.log" inode=70047 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635068.125:10753): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5149 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635068.125:10753): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635068.125:10753): item=0 name="/var/log/app/service-49.log" inode=70049 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635075.125:10755): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5151 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635075.125:10755): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635075.125:10755): item=0 name="/var/log/app/service-51.log" inode=70051 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635082.125:10757): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5153 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635082.125:10757): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635082.125:10757): item=0 name="/var/log/app/service-53.log" inode=70053 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635089.125:10759): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5155 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635089.125:10759): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635089.125:10759): item=0 name="/var/log/app/service-55.log" inode=70055 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635096.125:10761): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5157 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635096.125:10761): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635096.125:10761): item=0 name="/var/log/app/service-57.log" inode=70057 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635103.125:10763): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5159 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635103.125:10763): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635103.125:10763): item=0 name="/var/log/app/service-59.log" inode=70059 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635110.125:10765): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5161 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635110.125:10765): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635110.125:10765): item=0 name="/var/log/app/service-61.log" inode=70061 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635117.125:10767): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5163 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635117.125:10767): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635117.125:10767): item=0 name="/var/log/app/service-63.log" inode=70063 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635124.125:10769): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5165 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635124.125:10769): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635124.125:10769): item=0 name="/var/log/app/service-65.log" inode=70065 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635131.125:10771): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5167 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635131.125:10771): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635131.125:10771): item=0 name="/var/log/app/service-67.log" inode=70067 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635138.125:10773): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5169 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635138.125:10773): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635138.125:10773): item=0 name="/var/log/app/service-69.log" inode=70069 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635145.125:10775): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5171 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635145.125:10775): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635145.125:10775): item=0 name="/var/log/app/service-71.log" inode=70071 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635152.125:10777): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5173 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635152.125:10777): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635152.125:10777): item=0 name="/var/log/app/service-73.log" inode=70073 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635159.125:10779): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5175 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635159.125:10779): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635159.125:10779): item=0 name="/var/log/app/service-75.log" inode=70075 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635166.125:10781): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5177 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635166.125:10781): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635166.125:10781): item=0 name="/var/log/app/service-77.log" inode=70077 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635173.125:10783): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5179 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635173.125:10783): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635173.125:10783): item=0 name="/var/log/app/service-79.log" inode=70079 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635180.125:10785): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5181 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635180.125:10785): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635180.125:10785): item=0 name="/var/log/app/service-81.log" inode=70081 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635187.125:10787): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5183 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635187.125:10787): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635187.125:10787): item=0 name="/var/log/app/service-83.log" inode=70083 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635194.125:10789): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5185 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635194.125:10789): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635194.125:10789): item=0 name="/var/log/app/service-85.log" inode=70085 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635201.125:10791): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5187 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635201.125:10791): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635201.125:10791): item=0 name="/var/log/app/service-87.log" inode=70087 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635208.125:10793): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5189 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635208.125:10793): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635208.125:10793): item=0 name="/var/log/app/service-89.log" inode=70089 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635215.125:10795): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5191 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635215.125:10795): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635215.125:10795): item=0 name="/var/log/app/service-91.log" inode=70091 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635222.125:10797): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5193 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635222.125:10797): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635222.125:10797): item=0 name="/var/log/app/service-93.log" inode=70093 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635229.125:10799): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5195 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635229.125:10799): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635229.125:10799): item=0 name="/var/log/app/service-95.log" inode=70095 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635236.125:10801): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5197 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635236.125:10801): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635236.125:10801): item=0 name="/var/log/app/service-97.log" inode=70097 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635243.125:10803): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5199 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635243.125:10803): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635243.125:10803): item=0 name="/var/log/app/service-99.log" inode=70099 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635250.125:10805): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5201 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635250.125:10805): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635250.125:10805): item=0 name="/var/log/app/service-101.log" inode=70101 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635257.125:10807): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5203 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635257.125:10807): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635257.125:10807): item=0 name="/var/log/app/service-103.log" inode=70103 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635264.125:10809): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5205 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635264.125:10809): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635264.125:10809): item=0 name="/var/log/app/service-105.log" inode=70105 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635271.125:10811): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5207 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635271.125:10811): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635271.125:10811): item=0 name="/var/log/app/service-107.log" inode=70107 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635278.125:10813): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5209 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635278.125:10813): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635278.125:10813): item=0 name="/var/log/app/service-109.log" inode=70109 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635285.125:10815): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5211 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635285.125:10815): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635285.125:10815): item=0 name="/var/log/app/service-111.log" inode=70111 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635292.125:10817): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5213 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635292.125:10817): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635292.125:10817): item=0 name="/var/log/app/service-113.log" inode=70113 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635299.125:10819): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5215 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635299.125:10819): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635299.125:10819): item=0 name="/var/log/app/service-115.log" inode=70115 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635306.125:10821): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5217 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635306.125:10821): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635306.125:10821): item=0 name="/var/log/app/service-117.log" inode=70117 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635313.125:10823): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5219 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635313.125:10823): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635313.125:10823): item=0 name="/var/log/app/service-119.log" inode=70119 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635320.125:10825): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5221 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635320.125:10825): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635320.125:10825): item=0 name="/var/log/app/service-121.log" inode=70121 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635327.125:10827): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5223 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635327.125:10827): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635327.125:10827): item=0 name="/var/log/app/service-123.log" inode=70123 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635334.125:10829): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5225 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635334.125:10829): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635334.125:10829): item=0 name="/var/log/app/service-125.log" inode=70125 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635341.125:10831): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5227 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635341.125:10831): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635341.125:10831): item=0 name="/var/log/app/service-127.log" inode=70127 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635348.125:10833): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5229 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635348.125:10833): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635348.125:10833): item=0 name="/var/log/app/service-129.log" inode=70129 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635355.125:10835): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5231 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635355.125:10835): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635355.125:10835): item=0 name="/var/log/app/service-131.log" inode=70131 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635362.125:10837): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5233 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635362.125:10837): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635362.125:10837): item=0 name="/var/log/app/service-133.log" inode=70133 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635369.125:10839): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5235 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635369.125:10839): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635369.125:10839): item=0 name="/var/log/app/service-135.log" inode=70135 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635376.125:10841): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5237 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635376.125:10841): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635376.125:10841): item=0 name="/var/log/app/service-137.log" inode=70137 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635383.125:10843): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5239 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635383.125:10843): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635383.125:10843): item=0 name="/var/log/app/service-139.log" inode=70139 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635390.125:10845): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5241 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635390.125:10845): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635390.125:10845): item=0 name="/var/log/app/service-141.log" inode=70141 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635397.125:10847): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5243 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635397.125:10847): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635397.125:10847): item=0 name="/var/log/app/service-143.log" inode=70143 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635404.125:10849): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5245 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635404.125:10849): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635404.125:10849): item=0 name="/var/log/app/service-145.log" inode=70145 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635411.125:10851): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5247 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635411.125:10851): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635411.125:10851): item=0 name="/var/log/app/service-147.log" inode=70147 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635418.125:10853): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5249 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635418.125:10853): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635418.125:10853): item=0 name="/var/log/app/service-149.log" inode=70149 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635425.125:10855): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5251 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635425.125:10855): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635425.125:10855): item=0 name="/var/log/app/service-151.log" inode=70151 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635432.125:10857): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5253 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635432.125:10857): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635432.125:10857): item=0 name="/var/log/app/service-153.log" inode=70153 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635439.125:10859): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5255 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635439.125:10859): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635439.125:10859): item=0 name="/var/log/app/service-155.log" inode=70155 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635446.125:10861): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5257 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635446.125:10861): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635446.125:10861): item=0 name="/var/log/app/service-157.log" inode=70157 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635453.125:10863): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5259 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635453.125:10863): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635453.125:10863): item=0 name="/var/log/app/service-159.log" inode=70159 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635460.125:10865): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5261 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635460.125:10865): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635460.125:10865): item=0 name="/var/log/app/service-161.log" inode=70161 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635467.125:10867): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5263 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635467.125:10867): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635467.125:10867): item=0 name="/var/log/app/service-163.log" inode=70163 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635474.125:10869): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5265 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635474.125:10869): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635474.125:10869): item=0 name="/var/log/app/service-165.log" inode=70165 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635481.125:10871): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5267 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635481.125:10871): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635481.125:10871): item=0 name="/var/log/app/service-167.log" inode=70167 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635488.125:10873): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5269 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635488.125:10873): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635488.125:10873): item=0 name="/var/log/app/service-169.log" inode=70169 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635495.125:10875): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5271 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635495.125:10875): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635495.125:10875): item=0 name="/var/log/app/service-171.log" inode=70171 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635502.125:10877): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5273 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635502.125:10877): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635502.125:10877): item=0 name="/var/log/app/service-173.log" inode=70173 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635509.125:10879): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5275 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635509.125:10879): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635509.125:10879): item=0 name="/var/log/app/service-175.log" inode=70175 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635516.125:10881): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5277 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635516.125:10881): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635516.125:10881): item=0 name="/var/log/app/service-177.log" inode=70177 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635523.125:10883): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5279 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635523.125:10883): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635523.125:10883): item=0 name="/var/log/app/service-179.log" inode=70179 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635530.125:10885): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5281 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635530.125:10885): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635530.125:10885): item=0 name="/var/log/app/service-181.log" inode=70181 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635537.125:10887): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5283 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635537.125:10887): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635537.125:10887): item=0 name="/var/log/app/service-183.log" inode=70183 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635544.125:10889): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5285 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635544.125:10889): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635544.125:10889): item=0 name="/var/log/app/service-185.log" inode=70185 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635551.125:10891): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5287 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635551.125:10891): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635551.125:10891): item=0 name="/var/log/app/service-187.log" inode=70187 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635558.125:10893): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5289 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635558.125:10893): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635558.125:10893): item=0 name="/var/log/app/service-189.log" inode=70189 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635565.125:10895): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5291 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635565.125:10895): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635565.125:10895): item=0 name="/var/log/app/service-191.log" inode=70191 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635572.125:10897): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5293 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635572.125:10897): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635572.125:10897): item=0 name="/var/log/app/service-193.log" inode=70193 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635579.125:10899): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5295 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635579.125:10899): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635579.125:10899): item=0 name="/var/log/app/service-195.log" inode=70195 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=build-01 type=SYSCALL msg=audit(1796635586.125:10901): arch=c000003e syscall=257 success=yes exit=3 items=1 ppid=2101 pid=5297 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=build-01 type=CWD msg=audit(1796635586.125:10901): cwd="/home/alice"
+node=build-01 type=PATH msg=audit(1796635586.125:10901): item=0 name="/var/log/app/service-197.log" inode=70197 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SYSCALL msg=audit(1796635593.125:10903): arch=c000003e syscall=257 success=no exit=-13 items=1 ppid=2101 pid=5299 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=web-01 type=CWD msg=audit(1796635593.125:10903): cwd="/home/alice"
+node=web-01 type=PATH msg=audit(1796635593.125:10903): item=0 name="/var/log/app/service-199.log" inode=70199 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=db-01 type=SYSCALL msg=audit(1796635600.125:10905): arch=c000003e syscall=257 success=no exit=-13 items=1 ppid=2101 pid=5301 uid=1001 auid=1001 exe="/usr/bin/cat" key="file_access"
+node=db-01 type=CWD msg=audit(1796635600.125:10905): cwd="/home/alice"
+node=db-01 type=PATH msg=audit(1796635600.125:10905): item=0 name="/var/log/app/service-201.log" inode=70201 dev=08:01 mode=0100644 ouid=1001 ogid=1001 nametype=NORMAL
+node=web-01 type=SERVICE_START msg=audit(1796635900.125:10907): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-1" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796635911.125:10909): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-3" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796635922.125:10911): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-5" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796635933.125:10913): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-7" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796635944.125:10915): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-9" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796635955.125:10917): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-11" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796635966.125:10919): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-13" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796635977.125:10921): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-15" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796635988.125:10923): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-17" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796635999.125:10925): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-19" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636010.125:10927): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-21" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636021.125:10929): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-23" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636032.125:10931): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-25" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636043.125:10933): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-27" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636054.125:10935): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-29" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636065.125:10937): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-31" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636076.125:10939): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-33" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636087.125:10941): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-35" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636098.125:10943): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-37" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636109.125:10945): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-39" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636120.125:10947): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-41" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636131.125:10949): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-43" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636142.125:10951): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-45" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636153.125:10953): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-47" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636164.125:10955): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-49" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636175.125:10957): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-51" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636186.125:10959): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-53" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636197.125:10961): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-55" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=db-01 type=SERVICE_START msg=audit(1796636208.125:10963): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-57" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=build-01 type=SERVICE_START msg=audit(1796636219.125:10965): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-59" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=SERVICE_START msg=audit(1796636230.125:10967): pid=1 uid=0 auid=4294967295 ses=4294967295 unit="demo-service-61" comm="systemd" exe="/usr/lib/systemd/systemd" res=success
+node=web-01 type=BPF msg=audit(1796636400.125:10969): prog-id=1 op=LOAD
+node=db-01 type=BPF msg=audit(1796636411.125:10971): prog-id=3 op=LOAD
+node=build-01 type=BPF msg=audit(1796636422.125:10973): prog-id=5 op=LOAD
+node=web-01 type=BPF msg=audit(1796636433.125:10975): prog-id=7 op=LOAD
+node=db-01 type=BPF msg=audit(1796636444.125:10977): prog-id=9 op=LOAD
+node=build-01 type=BPF msg=audit(1796636455.125:10979): prog-id=11 op=LOAD
+node=web-01 type=BPF msg=audit(1796636466.125:10981): prog-id=13 op=LOAD
+node=db-01 type=BPF msg=audit(1796636477.125:10983): prog-id=15 op=LOAD
+node=build-01 type=BPF msg=audit(1796636488.125:10985): prog-id=17 op=LOAD
+node=web-01 type=BPF msg=audit(1796636499.125:10987): prog-id=19 op=LOAD
+node=db-01 type=BPF msg=audit(1796636510.125:10989): prog-id=21 op=LOAD
+node=build-01 type=BPF msg=audit(1796636521.125:10991): prog-id=23 op=LOAD
+node=web-01 type=BPF msg=audit(1796636532.125:10993): prog-id=25 op=LOAD
+node=db-01 type=BPF msg=audit(1796636543.125:10995): prog-id=27 op=LOAD
+node=build-01 type=BPF msg=audit(1796636554.125:10997): prog-id=29 op=LOAD
+node=web-01 type=BPF msg=audit(1796636565.125:10999): prog-id=31 op=LOAD
+node=db-01 type=BPF msg=audit(1796636576.125:11001): prog-id=33 op=LOAD

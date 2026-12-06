@@ -206,3 +206,15 @@
 .outcome-success .breakdown-bar > .bar { -fx-background-color: -teal; }
 .outcome-failure .breakdown-bar > .bar { -fx-background-color: -coral; }
 .outcome-unknown .breakdown-bar > .bar { -fx-background-color: -gold; }
+/* Evidence is a read-only list in the same palette as the event inspector. */
+#evidenceList, #evidenceList .virtual-flow, #evidenceList .list-cell {
+    -fx-background-color: #0d2a3e;
+    -fx-text-fill: #e6edf3;
+}
+#evidenceList .list-cell:selected { -fx-background-color: #7067cf; -fx-text-fill: white; }
+.finding-explanation { -fx-font-family: "System"; -fx-font-size: 12px; -fx-text-fill: -ink; }
+.finding-explanation .content { -fx-background-color: -canvas; }
+.yaml-editor { -fx-font-family: "Consolas"; -fx-font-size: 13px; -fx-text-fill: -ink; }
+.yaml-editor .content { -fx-background-color: -canvas; }
+#libraryFiles, #libraryFiles .list-cell { -fx-background-color: -panel; -fx-text-fill: -ink; }
+#libraryFiles .list-cell:selected { -fx-background-color: -accent; }

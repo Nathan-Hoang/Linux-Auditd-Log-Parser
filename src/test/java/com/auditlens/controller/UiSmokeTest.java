@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.io.TempDir;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -32,11 +33,14 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Explicit opt-in: mvn -Pui-tests test. Monocle supplies the headless JavaFX screen. */
 @EnabledIfSystemProperty(named = "auditlens.uiTests", matches = "true")
 class UiSmokeTest {
+    @TempDir Path ruleLibraryDirectory;
     private Scene scene;
     private Stage stage;
     private MainController controller;
 
     @Test void userWorkflowsAndFxmlRunOnRealJavaFxToolkit() throws Exception {
+        String oldRuleDirectory = System.getProperty("auditlens.rulesDir");
+        System.setProperty("auditlens.rulesDir", ruleLibraryDirectory.toString());
         var uncaught = new java.util.concurrent.CopyOnWriteArrayList<Throwable>();
         var startup = new CompletableFuture<Void>();
         Platform.startup(() -> {
@@ -221,6 +225,104 @@ class UiSmokeTest {
                 System.out.printf("Observed JVM heap before/after import: %.1f / %.1f MiB (not peak or retained-only memory)%n",
                     heapBefore / 1048576.0, memory.getHeapMemoryUsage().getUsed() / 1048576.0);
             }
+            // YAML detection through the real asynchronous controller and included FXML page.
+            fx(() -> { controller.loadPath(Path.of("samples/detection-demo.log")); return null; });
+            awaitImport();
+            fx(() -> {
+                controller.showAlerts(); controller.alertsController().loadRules(Path.of("samples/detection-rules.yaml"));
+                return null;
+            });
+            awaitDetection();
+            fx(() -> {
+                assertEquals(2, controller.alertsController().currentRules().rules().size());
+                assertNull(controller.alertsController().currentReport());
+                assertFalse(button("runAnalysisButton").isDisabled());
+                ((TextField) scene.lookup("#searchField")).setText("no-such-value"); controller.applyFilters();
+                assertTrue(table().getItems().isEmpty());
+                button("runAnalysisButton").fire(); return null;
+            });
+            awaitDetection();
+            var completedReport = fx(() -> controller.alertsController().currentReport());
+            fx(() -> {
+                assertEquals(2, completedReport.findings().size());
+                assertEquals(5, completedReport.findings().getFirst().matchedEventCount());
+                assertTrue(label("analysisLabel").getText().startsWith("Analysis complete"));
+                button("evidenceDetailsButton").fire();
+                var details = Window.getWindows().stream().filter(w -> w != stage && w.isShowing()
+                    && w.getScene().lookup("#rawArea") != null).findFirst().orElseThrow();
+                assertTrue(((TextArea) details.getScene().lookup("#rawArea")).getText().contains("acct=\"alice\""));
+                details.hide();
+                // Evidence navigation must work with a sort order and conflicting event filters.
+                table().getColumns().get(0).setSortType(TableColumn.SortType.DESCENDING);
+                table().getSortOrder().setAll(table().getColumns().get(0));
+                button("evidenceEventsButton").fire();
+                assertEquals(8, table().getItems().size());
+                assertEquals(1001, table().getSelectionModel().getSelectedItem().key().serial());
+                controller.showAlerts();
+                stage.setWidth(1440); stage.setHeight(900); return null;
+            });
+            Thread.sleep(180);
+            fx(() -> { snapshot("alerts.png"); return null; });
+            var invalidRules = Path.of("target", "invalid-rules.yaml");
+            Files.writeString(invalidRules, "version: 99\nrules: []\n");
+            fx(() -> { controller.alertsController().loadRules(invalidRules); return null; });
+            awaitDetection();
+            fx(() -> {
+                assertSame(completedReport, controller.alertsController().currentReport());
+                assertTrue(label("analysisLabel").getText().contains("Rule load failed"));
+                assertEquals(2, controller.alertsController().currentRules().rules().size());
+                controller.alertsController().runAnalysis(); controller.alertsController().cancelAnalysis();
+                assertSame(completedReport, controller.alertsController().currentReport());
+                assertFalse(controller.alertsController().isBusy());
+                controller.alertsController().loadRules(Path.of("samples/detection-rules.yaml")); return null;
+            });
+            awaitDetection();
+            fx(() -> {
+                assertSame(completedReport, controller.alertsController().currentReport(), "Reloading unchanged library preserves completed results");
+                controller.alertsController().runAnalysis(); return null;
+            });
+            awaitDetection();
+            fx(() -> { stage.setWidth(1100); stage.setHeight(720); return null; });
+            Thread.sleep(180);
+            fx(() -> {
+                snapshot("alerts-compact.png");
+                var split = scene.lookup("#findingsTable").getParent();
+                while (!(split instanceof SplitPane)) split = split.getParent();
+                assertTrue(button("evidenceDetailsButton").localToScene(button("evidenceDetailsButton").getBoundsInLocal()).getMaxY()
+                    <= split.localToScene(split.getBoundsInLocal()).getMaxY(), "Evidence actions fit the compact viewport");
+                controller.clearWorkspace();
+                assertNull(controller.alertsController().currentReport());
+                assertNotNull(controller.alertsController().currentRules());
+                assertTrue(button("runAnalysisButton").isDisabled());
+                controller.loadDemo(); return null;
+            });
+            awaitImport();
+            fx(() -> {
+                assertNull(controller.alertsController().currentReport());
+                controller.alertsController().runAnalysis(); return null;
+            });
+            awaitDetection();
+            fx(() -> {
+                assertNotNull(controller.alertsController().currentReport());
+                assertTrue(controller.alertsController().currentReport().findings().isEmpty()); return null;
+            });
+            // A valid YAML edit changes detection behavior without recompiling Java.
+            var editedDirectory = Path.of("target", "edited-rules"); Files.createDirectories(editedDirectory);
+            var editedRules = editedDirectory.resolve("detection-rules.yaml");
+            Files.writeString(editedRules, Files.readString(Path.of("samples/detection-rules.yaml")).replace("threshold: 5", "threshold: 7"));
+            fx(() -> { controller.loadPath(Path.of("samples/detection-demo.log")); return null; });
+            awaitImport();
+            fx(() -> { controller.alertsController().loadRules(editedRules); return null; });
+            awaitDetection();
+            fx(() -> { controller.alertsController().runAnalysis(); return null; });
+            awaitDetection();
+            fx(() -> {
+                assertEquals(1, controller.alertsController().currentReport().findings().size());
+                assertEquals("execution-from-temp", controller.alertsController().currentReport().findings().getFirst().ruleId());
+                return null;
+            });
+            exerciseRuleEditor();
+            capturePresentationDemo();
             var cancelled = new HeldGateway(false);
             var beforeCancel = fx(() -> controller.currentSession());
             fx(() -> { controller.configure(cancelled); controller.loadDemo(); return null; });
@@ -235,6 +337,171 @@ class UiSmokeTest {
         } finally {
             fx(() -> { if (controller != null) controller.close(); for (var window : java.util.List.copyOf(Window.getWindows())) window.hide(); return null; });
             Platform.exit();
+            if (oldRuleDirectory == null) System.clearProperty("auditlens.rulesDir");
+            else System.setProperty("auditlens.rulesDir", oldRuleDirectory);
+        }
+    }
+
+    private void capturePresentationDemo() throws Exception {
+        // Only the private @TempDir library is changed; the user's saved rules are untouched.
+        for (var name : List.of("additional.yaml", "detection-rules.yaml", "dropped.yaml"))
+            Files.delete(ruleLibraryDirectory.resolve(name));
+        Files.copy(Path.of("samples/detection-rules.yaml"), ruleLibraryDirectory.resolve("default-rules.yaml"));
+        Files.copy(Path.of("samples/presentation-identity-rule.yaml"), ruleLibraryDirectory.resolve("presentation-identity-rule.yaml"));
+        fx(() -> { controller.alertsController().refreshLibrary(); return null; }); awaitDetection();
+        fx(() -> { controller.loadPath(Path.of("samples/detection-demo-501.log")); return null; }); awaitImport();
+        fx(() -> {
+            assertEquals(501, controller.currentSession().events().size());
+            assertEquals("201", label("authenticationMetric").getText());
+            stage.setWidth(1440); stage.setHeight(900); controller.showEvents();
+            table().getSortOrder().clear(); controller.resetFilters();
+            table().getSelectionModel().clearSelection(); table().getSelectionModel().selectFirst(); return null;
+        });
+        Thread.sleep(180);
+        fx(() -> {
+            snapshot("presentation-events-501.png"); controller.showAlerts();
+            controller.alertsController().runAnalysis(); return null;
+        }); awaitDetection();
+        fx(() -> {
+            assertEquals(37, controller.alertsController().currentReport().findings().size());
+            snapshot("presentation-alerts-501.png");
+            button("editRulesButton").fire(); return null;
+        }); awaitEditor();
+        fx(() -> {
+            selectEditorFile("presentation-identity-rule.yaml");
+            snapshot(editorScene(), "presentation-rule-editor-501.png");
+            editorButton("closeEditorButton").fire(); return null;
+        });
+    }
+
+    private void exerciseRuleEditor() throws Exception {
+        fx(() -> { button("editRulesButton").fire(); return null; });
+        awaitEditor();
+        fx(() -> {
+            var editor = editorScene();
+            assertTrue(((Stage) editor.getWindow()).isShowing());
+            assertFalse(((TextField) editor.lookup("#ruleFilename")).isEditable());
+            assertEquals("detection-rules.yaml", ((TextField) editor.lookup("#ruleFilename")).getText());
+            var yaml = (TextArea) editor.lookup("#ruleYaml");
+            yaml.setText(yaml.getText().replace("threshold: 7", "threshold: 5"));
+            editorButton("saveRuleButton").fire(); return null;
+        });
+        awaitEditor();
+        fx(() -> {
+            assertNull(controller.alertsController().currentReport());
+            assertFalse(controller.alertsController().editorController().isDirty());
+            snapshot(editorScene(), "rule-editor.png");
+            editorButton("newRuleButton").fire();
+            ((TextField) editorScene().lookup("#ruleFilename")).setText("additional.yaml");
+            editorButton("saveRuleButton").fire(); return null;
+        });
+        awaitEditor();
+        assertTrue(Files.exists(ruleLibraryDirectory.resolve("additional.yaml")));
+        fx(() -> {
+            assertEquals(3, controller.alertsController().currentRules().rules().size());
+            ((TextArea) editorScene().lookup("#ruleYaml")).setText("version: [");
+            editorButton("saveRuleButton").fire(); return null;
+        });
+        awaitEditor();
+        fx(() -> {
+            assertTrue(controller.alertsController().editorController().isDirty());
+            assertTrue(((TextArea) editorScene().lookup("#editorStatus")).getText().contains("Operation failed"));
+            answerNextEditorDialog("Discard"); editorButton("refreshRulesButton").fire(); return null;
+        });
+        awaitEditor();
+        assertTrue(Files.readString(ruleLibraryDirectory.resolve("additional.yaml")).contains("version: 1"));
+
+        // Import creates an editable draft; only Save copies it into the persistent library.
+        var imported = Path.of("target", "imported-rule.yml");
+        Files.writeString(imported, "version: 1\nrules:\n  - id: imported-rule\n    name: Imported rule\n    severity: low\n"
+            + "    match:\n      all:\n        - {field: executable, operator: starts_with, value: '/tmp/'}\n");
+        fx(() -> { controller.alertsController().editorController().importDraft(imported); return null; });
+        awaitEditor();
+        assertFalse(Files.exists(ruleLibraryDirectory.resolve("imported-rule.yml")));
+        fx(() -> { editorButton("saveRuleButton").fire(); return null; }); awaitEditor();
+        assertEquals(Files.readString(imported), Files.readString(ruleLibraryDirectory.resolve("imported-rule.yml")));
+        fx(() -> {
+            assertEquals(4, controller.alertsController().currentRules().rules().size());
+            answerNextEditorDialog("Yes"); editorButton("deleteRuleButton").fire(); return null;
+        });
+        awaitEditor();
+        assertFalse(Files.exists(ruleLibraryDirectory.resolve("imported-rule.yml")));
+
+        // An external edit cannot be overwritten by an older draft.
+        fx(() -> {
+            selectEditorFile("additional.yaml");
+            var yaml = (TextArea) editorScene().lookup("#ruleYaml");
+            yaml.setText(yaml.getText().replace("New rule", "Local draft")); return null;
+        });
+        var additional = ruleLibraryDirectory.resolve("additional.yaml");
+        String external = Files.readString(additional).replace("New rule", "External edit"); Files.writeString(additional, external);
+        fx(() -> { editorButton("saveRuleButton").fire(); return null; }); awaitEditor();
+        assertEquals(external, Files.readString(additional));
+        fx(() -> {
+            assertTrue(controller.alertsController().editorController().isDirty());
+            assertTrue(((TextArea) editorScene().lookup("#editorStatus")).getText().contains("changed outside"));
+            answerNextEditorDialog("Cancel"); editorButton("closeEditorButton").fire();
+            assertTrue(editorScene().getWindow().isShowing());
+            answerNextEditorDialog("Discard"); editorButton("closeEditorButton").fire(); return null;
+        });
+        fx(() -> { button("refreshLibraryButton").fire(); return null; }); awaitDetection();
+
+        // External folder drops are discovered explicitly, including invalid files that block analysis.
+        Files.writeString(ruleLibraryDirectory.resolve("dropped.yaml"), Files.readString(imported).replace("imported-rule", "dropped-rule"));
+        fx(() -> { button("refreshLibraryButton").fire(); return null; }); awaitDetection();
+        fx(() -> {
+            assertEquals(4, controller.alertsController().currentRules().rules().size());
+            assertFalse(button("runAnalysisButton").isDisabled()); return null;
+        });
+        Files.writeString(ruleLibraryDirectory.resolve("bad.yaml"), "version: 99\nrules: []\n");
+        fx(() -> { button("refreshLibraryButton").fire(); return null; }); awaitDetection();
+        fx(() -> {
+            assertTrue(button("runAnalysisButton").isDisabled());
+            assertTrue(label("analysisLabel").getText().contains("Library invalid"));
+            button("editRulesButton").fire(); return null;
+        });
+        awaitEditor();
+        fx(() -> {
+            selectEditorFile("bad.yaml"); answerNextEditorDialog("Yes"); editorButton("deleteRuleButton").fire(); return null;
+        });
+        awaitEditor();
+        fx(() -> {
+            assertFalse(button("runAnalysisButton").isDisabled());
+            editorButton("closeEditorButton").fire(); return null;
+        });
+        // A fresh FXML/controller instance loads the saved library without any import call.
+        var restarted = fx(() -> {
+            var fxml = new FXMLLoader(getClass().getResource("/com/auditlens/view/alerts.fxml")); fxml.load();
+            var c = fxml.<AlertsController>getController(); c.initializeLibrary(); return c;
+        });
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        while (fx(restarted::isBusy)) { if (System.nanoTime() > deadline) fail("Restart library load timed out"); Thread.sleep(20); }
+        fx(() -> { assertEquals(4, restarted.currentRules().rules().size()); restarted.close(); return null; });
+        assertTrue(new com.auditlens.detection.FileRuleLibrary(ruleLibraryDirectory).refresh().healthy());
+    }
+    private Scene editorScene() {
+        return Window.getWindows().stream().filter(w -> w.isShowing() && w.getScene() != null
+            && w.getScene().lookup("#ruleYaml") != null).findFirst().orElseThrow().getScene();
+    }
+    private Button editorButton(String id) { return (Button) editorScene().lookup("#" + id); }
+    @SuppressWarnings("unchecked") private void selectEditorFile(String name) {
+        var files = (ListView<com.auditlens.detection.RuleLibrary.Document>) editorScene().lookup("#libraryFiles");
+        files.getSelectionModel().select(files.getItems().stream().filter(d -> d.name().equals(name)).findFirst().orElseThrow());
+    }
+    private void answerNextEditorDialog(String caption) {
+        Platform.runLater(() -> {
+            for (var window : List.copyOf(Window.getWindows())) {
+                if (!window.isShowing() || !(window.getScene().getRoot() instanceof DialogPane pane)) continue;
+                var type = pane.getButtonTypes().stream().filter(b -> b.getText().equals(caption)).findFirst();
+                if (type.isPresent()) { ((Button) pane.lookupButton(type.get())).fire(); return; }
+            }
+            fail("Expected editor dialog button: " + caption);
+        });
+    }
+    private void awaitEditor() throws Exception {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
+        while (fx(() -> controller.alertsController().editorController().isBusy())) {
+            if (System.nanoTime() > deadline) fail("Rule editor operation timed out"); Thread.sleep(25);
         }
     }
 
@@ -263,6 +530,14 @@ class UiSmokeTest {
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
         while (fx(() -> controller.isBusy())) {
             if (System.nanoTime() > deadline) fail("Background import did not finish");
+            Thread.sleep(25);
+        }
+        awaitDetection();
+    }
+    private void awaitDetection() throws Exception {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
+        while (fx(() -> controller.alertsController().isBusy())) {
+            if (System.nanoTime() > deadline) fail("Background detection operation did not finish");
             Thread.sleep(25);
         }
     }

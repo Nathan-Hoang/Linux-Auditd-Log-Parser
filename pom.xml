@@ -14,9 +14,11 @@
         <javafx.version>21.0.6</javafx.version>
         <controlsfx.version>11.2.2</controlsfx.version>
         <junit.version>5.11.4</junit.version>
+        <snakeyaml-engine.version>3.2</snakeyaml-engine.version>
         <auditlens.args></auditlens.args>
     </properties>
     <dependencies>
+        <dependency><groupId>org.snakeyaml</groupId><artifactId>snakeyaml-engine</artifactId><version>${snakeyaml-engine.version}</version></dependency>
         <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>${javafx.version}</version></dependency>
         <dependency><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId><version>${javafx.version}</version></dependency>
         <dependency><groupId>org.controlsfx</groupId><artifactId>controlsfx</artifactId><version>${controlsfx.version}</version></dependency>

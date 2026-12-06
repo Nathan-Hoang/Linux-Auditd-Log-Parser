@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auditlens.controller.RuleEditorController" spacing="12">
+    <padding><Insets top="18" bottom="18" left="18" right="18"/></padding>
+    <Label text="Rule library" styleClass="inspector-title"/>
+    <Label fx:id="libraryPath" text="" wrapText="true" styleClass="muted"/>
+    <HBox spacing="8">
+        <Button fx:id="newRuleButton" text="New" onAction="#newFile" styleClass="secondary-button"/>
+        <Button fx:id="importRuleButton" text="Import YAML" onAction="#chooseImport" styleClass="secondary-button"/>
+        <Button fx:id="saveRuleButton" text="Save" onAction="#saveDraft" styleClass="primary-button"/>
+        <Button fx:id="deleteRuleButton" text="Delete" onAction="#deleteFile" styleClass="secondary-button"/>
+        <Button fx:id="refreshRulesButton" text="Refresh" onAction="#refreshFiles" styleClass="text-button"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="closeEditorButton" text="Close" onAction="#requestClose" styleClass="text-button"/>
+    </HBox>
+    <SplitPane dividerPositions="0.26" VBox.vgrow="ALWAYS" minHeight="220" styleClass="event-split">
+        <ListView fx:id="libraryFiles" minWidth="220"/>
+        <VBox spacing="8" minWidth="400" style="-fx-padding: 10;">
+            <Label text="FILENAME" styleClass="eyebrow"/>
+            <TextField fx:id="ruleFilename" promptText="my-rule.yaml"/>
+            <Label fx:id="draftState" text="Select a file" styleClass="muted"/>
+            <TextArea fx:id="ruleYaml" wrapText="false" VBox.vgrow="ALWAYS" styleClass="yaml-editor"/>
+        </VBox>
+    </SplitPane>
+    <TextArea fx:id="editorStatus" editable="false" wrapText="true" prefRowCount="3" maxHeight="95" styleClass="finding-explanation"/>
+</VBox>

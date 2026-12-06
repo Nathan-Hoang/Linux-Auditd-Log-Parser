@@ -28,6 +28,9 @@
             <Button fx:id="diagnosticsNav" text="Diagnostics" onAction="#showDiagnostics" maxWidth="Infinity" styleClass="nav-button">
                 <graphic><SVGPath content="M9 1 L18 17 H0 Z M9 6 V11 M9 14 V14.5" styleClass="nav-icon"/></graphic>
             </Button>
+            <Button fx:id="alertsNav" text="Alerts" onAction="#showAlerts" maxWidth="Infinity" styleClass="nav-button">
+                <graphic><SVGPath content="M2 14 H16 L14 11 V7 A5 5 0 0 0 4 7 V11 Z M7 17 H11" styleClass="nav-icon"/></graphic>
+            </Button>
             <Region VBox.vgrow="ALWAYS"/>
             <VBox styleClass="sidebar-note" spacing="6">
                 <Label text="LOCAL WORKSPACE" styleClass="eyebrow"/>
@@ -80,6 +83,7 @@
                 </VBox>
             </HBox>
             <StackPane VBox.vgrow="ALWAYS" minHeight="250">
+                <fx:include fx:id="alerts" source="alerts.fxml" visible="false" managed="false"/>
                 <VBox fx:id="eventsPage" spacing="12">
                     <HBox spacing="10" alignment="CENTER_LEFT">
                         <CustomTextField fx:id="searchField" promptText="Search users, commands, paths or raw records…" HBox.hgrow="ALWAYS" minWidth="160" maxWidth="Infinity">

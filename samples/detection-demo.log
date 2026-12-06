@@ -1,0 +1,10 @@
+node=web-01 type=USER_AUTH msg=audit(1792483200.000:1001): pid=200 uid=1000 acct="alice" res=failed
+node=web-01 type=USER_AUTH msg=audit(1792483210.000:1002): pid=201 uid=1000 acct="alice" res=failed
+node=web-01 type=USER_AUTH msg=audit(1792483220.000:1003): pid=202 uid=1000 acct="alice" res=failed
+node=web-01 type=USER_AUTH msg=audit(1792483230.000:1004): pid=203 uid=1000 acct="alice" res=failed
+node=web-01 type=USER_AUTH msg=audit(1792483240.000:1005): pid=204 uid=1000 acct="alice" res=failed
+node=web-01 type=USER_AUTH msg=audit(1792483250.000:1006): pid=205 uid=1000 acct="alice" res=failed
+node=web-01 type=SYSCALL msg=audit(1792483260.000:1007): success=yes pid=300 ppid=200 uid=1000 exe="/tmp/helper"
+node=web-01 type=EXECVE msg=audit(1792483260.000:1007): argc=1 a0="/tmp/helper"
+node=web-01 type=SYSCALL msg=audit(1792483270.000:1008): success=yes pid=301 ppid=200 uid=1000 exe="/usr/bin/id"
+node=web-01 type=EXECVE msg=audit(1792483270.000:1008): argc=1 a0="id"
